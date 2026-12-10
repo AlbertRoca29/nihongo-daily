@@ -418,6 +418,7 @@ img.ava{object-fit:cover;padding:0;background:var(--soft)}
 .lrow:first-child{padding-top:0}
 .lrow .st{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ghost);font-size:13px;font-weight:700;color:var(--muted)}
 .lrow .st.done{background:var(--good);color:var(--on-good)}
+.h-wait{font-size:13px;color:var(--muted);line-height:1.4}
 .lrow .st.half{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .lrow .tx{flex:1;min-width:0}
 .lrow .tx div{font-weight:600;overflow-wrap:anywhere}
@@ -2093,7 +2094,7 @@ rt{font-size:max(.5em,9.5px)}
   }
   function logDay(kind, v){ const a = activity(), t = todayStr(), d = a[t] = a[t] || {l:[], r:0}; if (kind === "l"){ if (!d.l.includes(v)) d.l.push(v); } else d.r += v; store.set("act", a); }
   const doneMap = () => store.get("done", {});
-  function markDone(id){ const m = doneMap(); if (!m[id]){ m[id] = todayStr(); store.set("done", m); } logDay("l", id); }
+  function markDone(id){ const m = doneMap(); if (!m[id]){ m[id] = todayStr(); store.set("done", m); applyStory(); } logDay("l", id); }
   function streak(){
     const a = activity(), t = todayStr(); let cur = 0, d = a[t] ? t : addDays(t, -1);
     while (a[d]){ cur++; d = addDays(d, -1); }
@@ -2127,6 +2128,18 @@ rt{font-size:max(.5em,9.5px)}
     if (pages[h]) return pages[h]();
     renderHome();
   }
+  /* bookmark: a lesson you skip isn't used up. It waits, and the app continues from the oldest one you haven't done
+     (counting from the first lesson you ever finished), like a book. */
+  const waiting = () => { const d = doneMap(), ks = Object.keys(d).sort(); if (!ks.length) return []; return lessons.filter(l => l.id >= ks[0] && !d[l.id]); };
+  // the story log and LINE statuses are revealed up to the lesson you're on, so skipped lessons stay unspoiled
+  function applyStory(){
+    const C = window.__C; if (!C) return;
+    const w = waiting()[0], T0 = w ? addDays(w.id, -1) : todayStr();
+    [...C.cast, ...(C.others || [])].forEach(c => { if ("status_base" in c) c.status = c.status_base; if ("where_base" in c) c.where = c.where_base; });
+    window.__log = (C.log || []).filter(e => (e.date || "") <= T0);
+    window.__log.forEach(e => Object.entries(e.status_upd || {}).forEach(([id, f]) => { const c = castById[id]; if (c && f){ if (typeof f.status === "string") c.status = f.status; if (typeof f.where === "string") c.where = f.where; } }));
+  }
+  const nextLesson = () => waiting()[0] || lessons[lessons.length - 1];
   const lessonStatus = id => doneMap()[id] ? {cls:"done", mark:"✓", label:"Done"} : store.get("pos:" + id, 0) > 0 ? {cls:"half", mark:"…", label:"In progress"} : {cls:"", mark:"", label:"New"};
   const FIELD_EMOJI = {"getting-around":"🚌","shops-eating-out":"🛍️","health-body":"🩺","home-admin":"📮","work-volunteering":"🧑‍🌾","safety":"⚠️","food-cooking":"🍳","feelings":"💭","love-relationships":"💞","family-childhood":"👨‍👩‍👧","school-youth":"🏫","nature-seasons":"🍁","traditions":"⛩️","history-samurai":"⚔️","entertainment":"🎮","tech-internet":"📱","money-work":"💴","society-opinions":"🗣️","language":"💬","hobbies":"🎨",review:"🔁",news:"📰",mock:"📝",konbini:"🏪",trains:"🚃"};
   const lessonRow = l => { const s = lessonStatus(l.id); return `<a class="lrow" href="#${esc(l.id)}"><span class="faces" data-faces="${esc(l.id)}"><span class="emo">${FIELD_EMOJI[l.category] || "📖"}</span></span>
@@ -2142,7 +2155,7 @@ rt{font-size:max(.5em,9.5px)}
       }).catch(() => {});
     });
   }
-  const prevLog = id => { const log = (window.__log || []).filter(e => e.date < id).slice(-1)[0]; return log ? log.summary : ""; };
+  const prevLog = id => { const log = ((window.__C && window.__C.log) || window.__log || []).filter(e => e.date < id).slice(-1)[0]; return log ? log.summary : ""; };
 
   const SEKKI = [[1,5,"小寒","しょうかん"],[1,20,"大寒","だいかん"],[2,4,"立春","りっしゅん"],[2,19,"雨水","うすい"],[3,5,"啓蟄","けいちつ"],[3,20,"春分","しゅんぶん"],[4,4,"清明","せいめい"],[4,20,"穀雨","こくう"],[5,5,"立夏","りっか"],[5,21,"小満","しょうまん"],[6,5,"芒種","ぼうしゅ"],[6,21,"夏至","げし"],[7,7,"小暑","しょうしょ"],[7,22,"大暑","たいしょ"],[8,7,"立秋","りっしゅう"],[8,23,"処暑","しょしょ"],[9,7,"白露","はくろ"],[9,22,"秋分","しゅうぶん"],[10,8,"寒露","かんろ"],[10,23,"霜降","そうこう"],[11,7,"立冬","りっとう"],[11,22,"小雪","しょうせつ"],[12,7,"大雪","たいせつ"],[12,21,"冬至","とうじ"]];
   const sekki = id => { const d = new Date(id + "T12:00:00"), md = (d.getMonth() + 1) * 100 + d.getDate(); let cur = SEKKI[SEKKI.length - 1]; SEKKI.forEach(x => { if (x[0] * 100 + x[1] <= md) cur = x; }); return cur; };
@@ -2150,17 +2163,18 @@ rt{font-size:max(.5em,9.5px)}
     setMode("home");
     const el = $("home"), t = todayStr();
     if (!lessons.length){ el.innerHTML = `<div class="empty step"><h2>Your first lesson arrives tomorrow morning</h2></div>`; return; }
-    const latest = lessons[lessons.length - 1], isToday = latest.id === t;
+    const wait = waiting(), latest = nextLesson(), isToday = latest.id === t, behind = wait.length && !isToday;
     const s = streak(), due = dueToday().length, deck = Object.values(getDeck()), ks = Object.values(kstate()), kN = ks.filter(v => kLevel(v) === 2).length;
-    const days = [...Array(7)].map((_, i) => addDays(t, i - 6)), st = lessonStatus(latest.id), earlier = lessons.slice(0, -1).reverse().slice(0, 4);
+    const days = [...Array(7)].map((_, i) => addDays(t, i - 6)), st = lessonStatus(latest.id), earlier = lessons.filter(l => l.id !== latest.id).reverse().slice(0, 4);
     const off = store.get("offline", null), starN = deck.filter(c => c.star).length;
     const friends = Object.values(castById).filter(c => PORTRAITS.has(c.id) && c.id !== "you").slice(0, 3);
-    const kicker = isToday ? (latest.category === "news" ? "今日のニュース" : latest.format === "mock" ? "今月の模試" : "今日のレッスン") : "最新のレッスン";
+    const kicker = behind ? "次のレッスン" : isToday ? (latest.category === "news" ? "今日のニュース" : latest.format === "mock" ? "今月の模試" : "今日のレッスン") : "最新のレッスン";
     el.innerHTML = `<div class="step" style="gap:12px">
       <div class="home-head"><div style="min-width:0"><h1>${APP_TITLE[0]}</h1><p class="sub">${esc(dateJP(t))}</p></div>
         <div style="display:flex;gap:8px;align-items:center">${off ? `<span class="offline" title="${off.n} lessons saved for offline">オフライン ✓</span>` : ""}<a class="icon-btn" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a></div></div>
       <a class="board hero hero2" href="#${esc(latest.id)}" id="hero">
         <div class="h-who"><span id="heroFace"><span class="ava">${latest.format === "mock" ? "模" : "今"}</span></span><span style="min-width:0"><b>${kicker}</b><small id="heroWho">${isToday ? "Today" : esc(dateJP(latest.id))} · ${esc((FMT[latest.format] || FMT.dialogue).en)}</small></span></div>
+        ${behind ? `<div class="h-wait">📖 Saved for you: carry on where you left off${wait.length > 1 ? ` · ${wait.length - 1} more waiting after this` : ""}</div>` : ""}
         <div><div class="board-title" id="heroTitle">${esc(latest.topic)}</div></div>
         <div class="board-en">${esc(latest.topic)}</div>
         <div class="hero-meta"><span id="heroGram" hidden></span><span id="heroKanji" hidden></span><span id="heroRadio" hidden role="button" data-radio="${esc(latest.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Radio</span></div>
@@ -2431,7 +2445,7 @@ rt{font-size:max(.5em,9.5px)}
   async function precache(){
     if (!("serviceWorker" in navigator) || !navigator.onLine) return;
     const reg = await navigator.serviceWorker.ready.catch(() => null); if (!reg || !reg.active) return;
-    const ids = lessons.slice(-7).map(l => l.id), urls = ["./", "index.html", "cast.json", "topics.json", "stickers.json", "lessons/index.json", "data/kanji.json", "manifest.webmanifest"];
+    const ids = [...new Set([...waiting().slice(0, 3), ...lessons.slice(-7)].map(l => l.id))].sort(), urls = ["./", "index.html", "cast.json", "topics.json", "stickers.json", "lessons/index.json", "data/kanji.json", "manifest.webmanifest"];
     for (const id of ids){
       urls.push("lessons/" + id + ".json", "audio/" + id + ".json");
       const m = await loadAudio(id, id === ids[ids.length - 1]);
@@ -2580,11 +2594,12 @@ rt{font-size:max(.5em,9.5px)}
   applySettings();
   (async () => {
     try{
-      try{ const cr = await fetch("cast.json", {cache:"no-cache"}); if (cr.ok){ const C = await cr.json(); [...C.cast, ...(C.others || [])].forEach(c => { castById[c.id] = c; if ("status_base" in c) c.status = c.status_base; if ("where_base" in c) c.where = c.where_base; }); const T0 = todayStr(); window.__log = (C.log || []).filter(e => (e.date || "") <= T0); window.__log.forEach(e => Object.entries(e.status_upd || {}).forEach(([id, f]) => { const c = castById[id]; if (c && f){ if (typeof f.status === "string") c.status = f.status; if (typeof f.where === "string") c.where = f.where; } })); } }catch{}
+      try{ const cr = await fetch("cast.json", {cache:"no-cache"}); if (cr.ok){ const C = await cr.json(); [...C.cast, ...(C.others || [])].forEach(c => { castById[c.id] = c; if ("status_base" in c) c.status = c.status_base; if ("where_base" in c) c.where = c.where_base; }); window.__C = C; } }catch{}
       try{ const sr = await fetch("stickers.json", {cache:"no-cache"}); if (sr.ok) (await sr.json()).stickers.forEach(s => { STK[s.id] = s; }); }catch{}
       await kdLoad;
       const r = await fetch("lessons/index.json", {cache:"no-cache"}), list = await r.json(), today = todayStr();
       lessons = list.filter(l => l.id && l.topic && l.id <= today).sort((a, b) => a.id < b.id ? -1 : 1);
+      applyStory();
       route();
       setTimeout(precache, 4000);
     }catch{ showEmpty("Can't load lessons", "Check your connection and reopen the app."); }
