@@ -193,7 +193,14 @@
   "meaning": "Warning: bears in this area",
   "where": "The yellow sign at almost every mountain trailhead in Nagano, often with a bear silhouette.",
   "related": "{熊鈴|くますず} = bear bell; {登山口|とざんぐち} = trailhead.",
-  "breakdown": "{熊出没注意|くましゅつぼつちゅうい}: 熊 bear + 出没 appearing (出 come out + 没 sink, vanish → 'comes and goes') + 注意 caution → 'caution: bears come and go here'."
+  "breakdown": "{熊出没注意|くましゅつぼつちゅうい}: 熊 bear + 出没 appearing (出 come out + 没 sink, vanish → 'comes and goes') + 注意 caution → 'caution: bears come and go here'.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Bear_warning_sign_%40_Trail_from_Mount_Bukou_to_Urayamaguchi_%40_Chichibu_%2811043150655%29.jpg/960px-Bear_warning_sign_%40_Trail_from_Mount_Bukou_to_Urayamaguchi_%40_Chichibu_%2811043150655%29.jpg",
+   "by": "Guilhem Vellut from Annecy, France",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bear_warning_sign_@_Trail_from_Mount_Bukou_to_Urayamaguchi_@_Chichibu_(11043150655).jpg",
+   "pos": "50% 40%"
+  }
  },
  "tip": {
   "mark": "熊",

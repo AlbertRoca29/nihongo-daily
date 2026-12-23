@@ -508,6 +508,37 @@ def build(lid, backfill):
     print(f"{lid}: {len(keep)} files, {made} new" + (f", {later} left for the next run" if later else ""))
 
 
+def build_sounds():
+    """The similar-sound pairs in data/sounds.json that no lesson has recorded: audio/sounds.json. Back-fill: never touches the clips kept for the next lesson."""
+    if not os.path.exists("data/sounds.json"):
+        return
+    budget["guard"] = True
+    folder, voice = "audio/sounds", VOICES["narrator"]
+    os.makedirs(folder, exist_ok=True)
+    mp, made, later = {}, 0, 0
+    for p in json.load(open("data/sounds.json", encoding="utf-8"))["pairs"]:
+        for w in (p["a"], p["b"]):
+            if w["lid"] != "sounds":
+                continue
+            path = f"{folder}/{fname(voice, w['reading'])}"
+            if not os.path.exists(path):
+                if budget["left"] is not None and budget["left"] <= 0:
+                    later += 1
+                    continue
+                try:
+                    audio = synth(w["reading"], voice)
+                except Later:
+                    later += 1
+                    continue
+                open(path, "wb").write(audio)
+                made += 1
+                if budget["left"] is not None:
+                    budget["left"] -= 1
+            mp["w:" + plain(w["jp"])] = path
+    json.dump(mp, open("audio/sounds.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"sounds: {len(mp)} words, {made} new" + (f", {later} left for the next run" if later else ""))
+
+
 def main():
     if not GKEY:
         print("GEMINI_API_KEY is not set: only VOICEVOX and Chirp lines can be made.")
@@ -521,9 +552,15 @@ def main():
         y = (today - dt.timedelta(days=1)).isoformat()
         ids = [i for i in allids if i >= y] + sorted((i for i in allids if i < y), reverse=True)
     budget["left"] = BACKFILL
+    sounds = not sys.argv[1:]
     for lid in ids:
         recent = (today - dt.date.fromisoformat(lid)).days <= 1  # also true for every upcoming lesson
+        if sounds and not recent:  # after the new lessons, before the older ones
+            build_sounds()
+            sounds = False
         build(lid, backfill=not recent and not sys.argv[1:])
+    if sounds:
+        build_sounds()
     save_ledger()
     print(f"Gemini this month: ${spent():.3f} of ${VOICES.get('monthly_cap_usd', 3)} cap")
     print(f"Gemini today ({QUOTA_DAY} Pacific): {used_today()} clips; back-fill stops at {DAILY_LIMIT - RESERVE}")

@@ -1,0 +1,110 @@
+{
+ "_about": "What he can read now: one realistic notice, menu or flyer a month (id = YYYY-MM). Gloss {word|reading|meaning|freq} every word above simple N4; the app opens it once the word is in his deck. 'base' maps a form in the text to its dictionary form in the vocab lists.",
+ "texts": [
+  {
+   "id": "2026-11",
+   "title": "スーパーのチラシ",
+   "where": "A flyer in the supermarket window",
+   "base": {
+    "受付中": "受付"
+   },
+   "lines": [
+    {
+     "jp": "{本日|ほんじつ|today (formal)|3}のお{弁当|べんとう|boxed lunch|4}、{夜|よる}7{時|じ}から{割引|わりびき|discount|4}！",
+     "en": "Today's bento: discounted from 7 p.m.!"
+    },
+    {
+     "jp": "{袋|ふくろ|bag|4}は{有料|ゆうりょう|not free, paid|3}です。",
+     "en": "Bags cost extra."
+    },
+    {
+     "jp": "お{箸|はし|chopsticks|4}が{必要|ひつよう|necessary|4}な{方|かた}は、{店員|てんいん|shop staff|4}に{言|い}ってください。",
+     "en": "If you need chopsticks, please tell the staff."
+    },
+    {
+     "jp": "お{正月|しょうがつ|New Year|4}の{料理|りょうり|food, dish|4}、{予約|よやく|booking, order|4}{受付中|うけつけちゅう|now accepting|3}。",
+     "en": "New Year dishes: now taking orders."
+    },
+    {
+     "jp": "{売り切れ|うりきれ|sold out|4}の{場合|ばあい|case|4}は、{申し訳ありません|もうしわけありません|we are very sorry|3}。",
+     "en": "If something has sold out, we're very sorry."
+    }
+   ]
+  },
+  {
+   "id": "2026-12",
+   "title": "{駅前|えきまえ}バスのお{知|し}らせ",
+   "where": "On the door of the bus stop by the station",
+   "base": {
+    "遅れて": "遅れる",
+    "滑り": "滑る",
+    "お早め": "早め"
+   },
+   "lines": [
+    {
+     "jp": "{大雪|おおゆき|heavy snow|3}の{影響|えいきょう|effect, influence|4}により、{本日|ほんじつ|today (formal)|3}のバスは{運休|うんきゅう|service cancelled|3}します。",
+     "en": "Because of the heavy snow, today's buses are cancelled."
+    },
+    {
+     "jp": "{道路|どうろ|road|4}が{渋滞|じゅうたい|traffic jam|4}しているため、タクシーの{到着|とうちゃく|arrival|3}も{遅れて|おくれて|to be late|4}います。",
+     "en": "The roads are jammed, so taxis are arriving late too."
+    },
+    {
+     "jp": "{出発|しゅっぱつ|departure|4}の{前|まえ}に、{天気予報|てんきよほう|weather forecast|4}をご{確認|かくにん|check, confirm|4}ください。",
+     "en": "Please check the weather forecast before you leave."
+    },
+    {
+     "jp": "{雪道|ゆきみち|snowy road|3}は{滑り|すべり|to slip|4}やすいので、{安全|あんぜん|safety|4}にお{帰|かえ}りください。",
+     "en": "Snowy roads are slippery, so please get home safely."
+    },
+    {
+     "jp": "{年末|ねんまつ|end of the year|4}の{営業|えいぎょう|being open (business)|3}は30{日|にち}までです。",
+     "en": "At the end of the year we are open until the 30th."
+    },
+    {
+     "jp": "{予約|よやく|booking, order|4}の{変更|へんこう|change|4}は{お早め|おはやめ|early, in good time|3}に。",
+     "en": "Please change bookings in good time."
+    }
+   ]
+  },
+  {
+   "id": "2027-01",
+   "title": "{鷹ノ湯|たかのゆ}からのお{知|し}らせ",
+   "where": "On the wall by the shoe lockers at the onsen",
+   "base": {
+    "お預かり": "預かる",
+    "お祈り": "祈る"
+   },
+   "lines": [
+    {
+     "jp": "{元日|がんじつ|New Year's Day|3}はお{休|やす}みです。2{日|か}から{営業|えいぎょう|being open (business)|3}します。",
+     "en": "Closed on New Year's Day. We open again on the 2nd."
+    },
+    {
+     "jp": "{料金|りょうきん|price, fee|4}は{大人|おとな}450{円|えん}、{子|こ}ども200{円|えん}です。",
+     "en": "Adults 450 yen, children 200 yen."
+    },
+    {
+     "jp": "{体|からだ}を{洗|あら}ってから{湯船|ゆぶね|bathtub|3}に{入|はい}ってください。",
+     "en": "Please wash before getting into the bath."
+    },
+    {
+     "jp": "お{湯|ゆ}が{熱い|あつい|hot|4}ので、{注意|ちゅうい|care, caution|4}してください。",
+     "en": "The water is hot, so please be careful."
+    },
+    {
+     "jp": "{落とし物|おとしもの|lost item|4}は{窓口|まどぐち|counter, window|3}で{お預かり|おあずかり|to look after, keep|3}しています。",
+     "en": "Lost items are kept at the counter."
+    },
+    {
+     "jp": "{水道管|すいどうかん|water pipe|2}の{工事|こうじ|building work|4}のため、15{日|にち}は{休業|きゅうぎょう|closed for business|3}します。",
+     "en": "Closed on the 15th for work on the water pipes."
+    },
+    {
+     "jp": "{皆様|みなさま|everyone (formal)|3}のご{健康|けんこう|health|4}を{お祈り|おいのり|to pray, wish|3}します。",
+     "en": "We wish you all good health."
+    }
+   ]
+  }
+ ]
+}

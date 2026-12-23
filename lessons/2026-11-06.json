@@ -163,7 +163,14 @@
   "meaning": "numbered boarding ticket (on buses)",
   "where": "A little machine by the rear door of rural buses prints it as you get on. The number on it tells you which fare to pay on the screen at the front.",
   "related": "{運賃表|うんちんひょう} = the fare board at the front, showing the price for each ticket number.",
-  "breakdown": "{整理券|せいりけん}: 整 put in order + 理 arrange + 券 ticket → 整理 = sorting; the ticket sorts passengers by the stop where they got on."
+  "breakdown": "{整理券|せいりけん}: 整 put in order + 理 arrange + 券 ticket → 整理 = sorting; the ticket sorts passengers by the stop where they got on.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%E8%8C%A8%E5%9F%8E%E3%82%AA%E3%83%BC%E3%83%88_%E6%95%B4%E7%90%86%E5%88%B8%E7%99%BA%E8%A1%8C%E6%A9%9F.JPG/960px-%E8%8C%A8%E5%9F%8E%E3%82%AA%E3%83%BC%E3%83%88_%E6%95%B4%E7%90%86%E5%88%B8%E7%99%BA%E8%A1%8C%E6%A9%9F.JPG",
+   "by": "JobanLineE531 (TC411-507)",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E5%9F%8E%E3%82%AA%E3%83%BC%E3%83%88_%E6%95%B4%E7%90%86%E5%88%B8%E7%99%BA%E8%A1%8C%E6%A9%9F.JPG",
+   "pos": "80% 45%"
+  }
  },
  "tip": {
   "mark": "降",

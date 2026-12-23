@@ -6,7 +6,7 @@ name: Lesson audio
 on:
   push:
     branches: [master]
-    paths: ["lessons/**", "voices.json", "cast.json", "scripts/tts.py"]
+    paths: ["lessons/**", "voices.json", "cast.json", "scripts/tts.py", "data/sounds.json"]
   workflow_dispatch:
   schedule:
     - cron: "5 8 * * *"    # 09:05 Madrid (10:05 in summer), just after Gemini's daily limit resets at midnight Pacific: retry leftovers, back-fill older lessons

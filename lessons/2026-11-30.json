@@ -172,7 +172,14 @@
   "meaning": "vacant (taxi)",
   "where": "The red sign lit up behind the windscreen of the taxis waiting at {長野駅|ながのえき}.",
   "breakdown": "{空車|くうしゃ}: 空 empty + 車 car → 'empty car': this taxi is free.",
-  "related": "{賃走|ちんそう} = occupied, meter running; {迎車|げいしゃ} = on its way to pick someone up."
+  "related": "{賃走|ちんそう} = occupied, meter running; {迎車|げいしゃ} = on its way to pick someone up.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Tokyo_Available_Taxi.jpg/960px-Tokyo_Available_Taxi.jpg",
+   "by": "Hajime Nagahata",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Available_Taxi.jpg",
+   "pos": "15% 50%"
+  }
  },
  "tip": {
   "mark": "扉",

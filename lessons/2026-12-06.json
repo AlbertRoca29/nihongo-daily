@@ -189,7 +189,14 @@
   "meaning": "open (for business)",
   "where": "The wooden sign hanging on the {喫茶店|きっさてん} door; the other side says {準備中|じゅんびちゅう}.",
   "breakdown": "{営業中|えいぎょうちゅう}: 営業 doing business + 中 in the middle of → 'business in progress': open.",
-  "related": "{準備中|じゅんびちゅう} = 'getting ready': closed for now. {定休日|ていきゅうび} = regular closing day."
+  "related": "{準備中|じゅんびちゅう} = 'getting ready': closed for now. {定休日|ていきゅうび} = regular closing day.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/1F_%E5%96%B6%E6%A5%AD%E4%B8%AD_%28235857456%29.jpg/960px-1F_%E5%96%B6%E6%A5%AD%E4%B8%AD_%28235857456%29.jpg",
+   "by": "Toshiyuki IMAI",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:1F_%E5%96%B6%E6%A5%AD%E4%B8%AD_(235857456).jpg",
+   "pos": "50% 48%"
+  }
  },
  "tip": {
   "mark": "友",

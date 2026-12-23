@@ -1,0 +1,605 @@
+{
+ "_about": "Similar-sound pairs for the 聞き分け step. 'lid' says whose recording to use: a lesson date, or 'sounds' = audio/sounds.json, made by scripts/tts.py. The app only asks pairs whose two words are recorded and already out. kind: voice (か/が), long (o/ou), tsu (small っ), n (ん), yo (きょ/きよ).",
+ "pairs": [
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{営業|えいぎょう}",
+    "reading": "えいぎょう",
+    "en": "being open",
+    "lid": "2026-12-14"
+   },
+   "b": {
+    "jp": "{影響|えいきょう}",
+    "reading": "えいきょう",
+    "en": "effect, influence",
+    "lid": "2026-12-22"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{負担|ふたん}",
+    "reading": "ふたん",
+    "en": "burden, load",
+    "lid": "2026-11-12"
+   },
+   "b": {
+    "jp": "{普段|ふだん}",
+    "reading": "ふだん",
+    "en": "usually, normally",
+    "lid": "2026-11-18"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{延期|えんき}",
+    "reading": "えんき",
+    "en": "postponement",
+    "lid": "2026-11-14"
+   },
+   "b": {
+    "jp": "{縁起|えんぎ}",
+    "reading": "えんぎ",
+    "en": "luck, omen",
+    "lid": "2026-12-30"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{発|はつ}",
+    "reading": "はつ",
+    "en": "departing",
+    "lid": "2026-11-02"
+   },
+   "b": {
+    "jp": "{罰|ばつ}",
+    "reading": "ばつ",
+    "en": "punishment, penalty",
+    "lid": "2026-11-16"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{着|つ}く",
+    "reading": "つく",
+    "en": "to arrive",
+    "lid": "2026-11-04"
+   },
+   "b": {
+    "jp": "{継|つ}ぐ",
+    "reading": "つぐ",
+    "en": "to take over, inherit",
+    "lid": "2026-12-02"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{痛|いた}い",
+    "reading": "いたい",
+    "en": "painful, it hurts",
+    "lid": "2026-11-13"
+   },
+   "b": {
+    "jp": "{偉大|いだい}",
+    "reading": "いだい",
+    "en": "great, mighty",
+    "lid": "2026-11-21"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{方言|ほうげん}",
+    "reading": "ほうげん",
+    "en": "dialect",
+    "lid": "2026-11-25"
+   },
+   "b": {
+    "jp": "{冒険|ぼうけん}",
+    "reading": "ぼうけん",
+    "en": "adventure",
+    "lid": "2026-11-16"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{人口|じんこう}",
+    "reading": "じんこう",
+    "en": "population",
+    "lid": "2026-11-23"
+   },
+   "b": {
+    "jp": "{信号|しんごう}",
+    "reading": "しんごう",
+    "en": "traffic light",
+    "lid": "2026-11-30"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{生徒|せいと}",
+    "reading": "せいと",
+    "en": "pupil, student",
+    "lid": "2026-11-24"
+   },
+   "b": {
+    "jp": "{制度|せいど}",
+    "reading": "せいど",
+    "en": "system, institution",
+    "lid": "2026-12-29"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{関係|かんけい}",
+    "reading": "かんけい",
+    "en": "relationship, connection",
+    "lid": "2026-12-18"
+   },
+   "b": {
+    "jp": "{歓迎|かんげい}",
+    "reading": "かんげい",
+    "en": "welcome",
+    "lid": "2026-11-26"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{泣|な}ける",
+    "reading": "なける",
+    "en": "to be moved to tears",
+    "lid": "2026-12-24"
+   },
+   "b": {
+    "jp": "{投|な}げる",
+    "reading": "なげる",
+    "en": "to throw",
+    "lid": "2026-12-13"
+   }
+  },
+  {
+   "kind": "n",
+   "a": {
+    "jp": "{坂|さか}",
+    "reading": "さか",
+    "en": "slope, hill",
+    "lid": "2026-11-06"
+   },
+   "b": {
+    "jp": "{参加|さんか}",
+    "reading": "さんか",
+    "en": "taking part, joining",
+    "lid": "2026-11-14"
+   }
+  },
+  {
+   "kind": "n",
+   "a": {
+    "jp": "{痛|いた}い",
+    "reading": "いたい",
+    "en": "painful, it hurts",
+    "lid": "2026-11-13"
+   },
+   "b": {
+    "jp": "{引退|いんたい}",
+    "reading": "いんたい",
+    "en": "retirement",
+    "lid": "2026-11-18"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{京都|きょうと}",
+    "reading": "きょうと",
+    "en": "Kyoto",
+    "lid": "2027-01-05"
+   },
+   "b": {
+    "jp": "{教頭|きょうとう}",
+    "reading": "きょうとう",
+    "en": "vice principal",
+    "lid": "2027-01-06"
+   }
+  },
+  {
+   "kind": "yo",
+   "a": {
+    "jp": "{量|りょう}",
+    "reading": "りょう",
+    "en": "amount, portion",
+    "lid": "2026-11-04"
+   },
+   "b": {
+    "jp": "{利用|りよう}",
+    "reading": "りよう",
+    "en": "use",
+    "lid": "2026-12-14"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "おばさん",
+    "reading": "おばさん",
+    "en": "aunt, middle-aged woman",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "おばあさん",
+    "reading": "おばあさん",
+    "en": "grandmother, old woman",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "おじさん",
+    "reading": "おじさん",
+    "en": "uncle, middle-aged man",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "おじいさん",
+    "reading": "おじいさん",
+    "en": "grandfather, old man",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "ビル",
+    "reading": "びる",
+    "en": "building",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "ビール",
+    "reading": "びーる",
+    "en": "beer",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{雪|ゆき}",
+    "reading": "ゆき",
+    "en": "snow",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{勇気|ゆうき}",
+    "reading": "ゆうき",
+    "en": "courage",
+    "lid": "2026-11-30"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{取|と}る",
+    "reading": "とる",
+    "en": "to take",
+    "lid": "2026-11-04"
+   },
+   "b": {
+    "jp": "{通|とお}る",
+    "reading": "とおる",
+    "en": "to pass",
+    "lid": "2026-12-27"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{地図|ちず}",
+    "reading": "ちず",
+    "en": "map",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "チーズ",
+    "reading": "ちーず",
+    "en": "cheese",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{故障|こしょう}",
+    "reading": "こしょう",
+    "en": "breakdown",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{交渉|こうしょう}",
+    "reading": "こうしょう",
+    "en": "negotiation",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "ここ",
+    "reading": "ここ",
+    "en": "here",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{高校|こうこう}",
+    "reading": "こうこう",
+    "en": "high school",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "long",
+   "a": {
+    "jp": "{黒|くろ}",
+    "reading": "くろ",
+    "en": "black",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{苦労|くろう}",
+    "reading": "くろう",
+    "en": "hardship",
+    "lid": "2026-11-08"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{来|き}て",
+    "reading": "きて",
+    "en": "come (て-form)",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{切|き}って",
+    "reading": "きって",
+    "en": "cut (て-form)",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{坂|さか}",
+    "reading": "さか",
+    "en": "slope, hill",
+    "lid": "2026-11-06"
+   },
+   "b": {
+    "jp": "{作家|さっか}",
+    "reading": "さっか",
+    "en": "writer",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{過去|かこ}",
+    "reading": "かこ",
+    "en": "past",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{括弧|かっこ}",
+    "reading": "かっこ",
+    "en": "brackets",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{音|おと}",
+    "reading": "おと",
+    "en": "sound",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{夫|おっと}",
+    "reading": "おっと",
+    "en": "husband",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{肩|かた}",
+    "reading": "かた",
+    "en": "shoulder",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{買|か}った",
+    "reading": "かった",
+    "en": "bought",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "いた",
+    "reading": "いた",
+    "en": "was there",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{行|い}った",
+    "reading": "いった",
+    "en": "went",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "tsu",
+   "a": {
+    "jp": "{意見|いけん}",
+    "reading": "いけん",
+    "en": "opinion",
+    "lid": "2026-11-08"
+   },
+   "b": {
+    "jp": "{一見|いっけん}",
+    "reading": "いっけん",
+    "en": "a glance",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{天気|てんき}",
+    "reading": "てんき",
+    "en": "weather",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{電気|でんき}",
+    "reading": "でんき",
+    "en": "electricity",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{金|きん}",
+    "reading": "きん",
+    "en": "gold",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{銀|ぎん}",
+    "reading": "ぎん",
+    "en": "silver",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{柿|かき}",
+    "reading": "かき",
+    "en": "persimmon",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{鍵|かぎ}",
+    "reading": "かぎ",
+    "en": "key",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{退学|たいがく}",
+    "reading": "たいがく",
+    "en": "leaving school",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{大学|だいがく}",
+    "reading": "だいがく",
+    "en": "university",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{糸|いと}",
+    "reading": "いと",
+    "en": "thread",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{井戸|いど}",
+    "reading": "いど",
+    "en": "well (water)",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "voice",
+   "a": {
+    "jp": "{旗|はた}",
+    "reading": "はた",
+    "en": "flag",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{肌|はだ}",
+    "reading": "はだ",
+    "en": "skin",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "n",
+   "a": {
+    "jp": "{記念|きねん}",
+    "reading": "きねん",
+    "en": "commemoration",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{禁煙|きんえん}",
+    "reading": "きんえん",
+    "en": "no smoking",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "n",
+   "a": {
+    "jp": "{店員|てんいん}",
+    "reading": "てんいん",
+    "en": "shop assistant, staff",
+    "lid": "2026-11-09"
+   },
+   "b": {
+    "jp": "{定員|ていいん}",
+    "reading": "ていいん",
+    "en": "capacity (people)",
+    "lid": "sounds"
+   }
+  },
+  {
+   "kind": "yo",
+   "a": {
+    "jp": "{病院|びょういん}",
+    "reading": "びょういん",
+    "en": "hospital",
+    "lid": "sounds"
+   },
+   "b": {
+    "jp": "{美容院|びよういん}",
+    "reading": "びよういん",
+    "en": "hair salon",
+    "lid": "sounds"
+   }
+  }
+ ]
+}

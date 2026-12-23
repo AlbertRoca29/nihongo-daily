@@ -2,466 +2,533 @@
  {
   "id": "2026-11-02",
   "topic": "Trains, tickets and IC cards",
-  "category": "trains"
+  "category": "trains",
+  "place": "{新宿駅|しんじゅくえき}"
  },
  {
   "id": "2026-11-03",
   "topic": "Konbini checkout",
-  "category": "konbini"
+  "category": "konbini",
+  "place": "コンビニ"
  },
  {
   "id": "2026-11-04",
   "topic": "First dinner at the Tanakas'",
   "category": "food-cooking",
   "function": "requesting",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-05",
   "topic": "First farm day, told to Yuki",
   "category": "feelings",
   "function": "describing",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-06",
   "topic": "Lost on the town bus",
   "category": "getting-around",
   "function": "narrating",
-  "format": "story"
+  "format": "story",
+  "place": "{町|まち}のバス"
  },
  {
   "id": "2026-11-07",
   "topic": "Love talk on the first reception shift",
   "category": "love-relationships",
   "function": "comparing",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-11-08",
   "topic": "颯太's essay about Grandpa",
   "category": "family-childhood",
   "function": "opinions",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-09",
   "topic": "Sold-out potatoes and a beeping self-checkout",
   "category": "shops-eating-out",
   "function": "feelings",
-  "format": "line"
+  "format": "line",
+  "place": "{商店街|しょうてんがい}"
  },
  {
   "id": "2026-11-10",
   "topic": "What if you fail the exam?",
   "category": "school-youth",
   "function": "hypotheticals",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2026-11-11",
   "topic": "Hiking advice for the autumn leaves",
   "category": "nature-seasons",
   "function": "advice",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-12",
   "topic": "News: Food tax cut to 1%?",
   "category": "news",
   "function": "reasons",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-13",
   "topic": "Sore legs, and the town already knows",
   "category": "health-body",
   "function": "hearsay",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{商店街|しょうてんがい}"
  },
  {
   "id": "2026-11-14",
   "topic": "The tortilla showdown is on",
   "category": "review",
   "function": "planning",
-  "format": "text"
+  "format": "text",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-11-15",
   "topic": "Kids in kimono at the shrine",
   "category": "traditions",
   "function": "politeness",
-  "format": "line"
+  "format": "line",
+  "place": "{鷹ノ原神社|たかのはらじんじゃ}"
  },
  {
   "id": "2026-11-16",
   "topic": "The samurai who broke the dam",
   "category": "history-samurai",
   "function": "reacting",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-17",
   "topic": "Rubbish day, home alone",
   "category": "home-admin",
   "function": "requesting",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-18",
   "topic": "A profile full of old films",
   "category": "entertainment",
   "function": "describing",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-19",
   "topic": "A phone in a puddle",
   "category": "tech-internet",
   "function": "narrating",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{商店街|しょうてんがい}"
  },
  {
   "id": "2026-11-20",
   "topic": "{健太|けんた}'s handover note",
   "category": "work-volunteering",
   "function": "comparing",
-  "format": "text"
+  "format": "text",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-11-21",
   "topic": "{由紀|ゆき} works on a Saturday",
   "category": "money-work",
   "function": "opinions",
-  "format": "line"
+  "format": "line",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-11-22",
   "topic": "News: Early snow hits Nagano",
   "category": "news",
   "function": "feelings",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-23",
   "topic": "レン's cinema is closing",
   "category": "society-opinions",
   "function": "hypotheticals",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-24",
   "topic": "The drill nobody told you about",
   "category": "safety",
   "function": "advice",
-  "format": "story"
+  "format": "story",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2026-11-25",
   "topic": "What does ごしたい mean?",
   "category": "language",
   "function": "reasons",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-11-26",
   "topic": "The town photo club",
   "category": "hobbies",
   "function": "hearsay",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-27",
   "topic": "Ski trip group chat",
   "category": "review",
   "function": "planning",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-28",
   "topic": "ハナおばあちゃん's pickles",
   "category": "food-cooking",
   "function": "politeness",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-11-29",
   "topic": "{由紀|ゆき} vents about her boss",
   "category": "feelings",
   "function": "reacting",
-  "format": "line"
+  "format": "line",
+  "place": "{商店街|しょうてんがい}"
  },
  {
   "id": "2026-11-30",
   "topic": "A taxi in the snow",
   "category": "getting-around",
   "function": "requesting",
-  "format": "story"
+  "format": "story",
+  "place": "{長野市|ながのし}"
  },
  {
   "id": "2026-12-01",
   "topic": "Telling {健太|けんた} about レン",
   "category": "love-relationships",
   "function": "describing",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-12-02",
   "topic": "{颯太|そうた}'s essay about Grandpa",
   "category": "family-childhood",
   "function": "narrating",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-03",
   "topic": "Asking レン out for coffee",
   "category": "shops-eating-out",
   "function": "comparing",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-04",
   "topic": "{澪|みお} and the study-abroad interview",
   "category": "school-youth",
   "function": "opinions",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2026-12-05",
   "topic": "Mock exam: December",
   "category": "mock",
   "function": "narrating",
-  "format": "mock"
+  "format": "mock",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-06",
   "topic": "Meeting レン at last",
   "category": "nature-seasons",
   "function": "feelings",
-  "format": "story"
+  "format": "story",
+  "place": "{長野市|ながのし}"
  },
  {
   "id": "2026-12-07",
   "topic": "First time at the town onsen",
   "category": "health-body",
   "function": "hypotheticals",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ湯|たかのゆ}"
  },
  {
   "id": "2026-12-08",
   "topic": "New Year cards: asking {由紀|ゆき}",
   "category": "traditions",
   "function": "advice",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-09",
   "topic": "Why Nagano eats soba",
   "category": "history-samurai",
   "function": "reasons",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-10",
   "topic": "Ski day morning: {健太|けんた} is late",
   "category": "review",
   "function": "hearsay",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-11",
   "topic": "A Christmas parcel to Spain",
   "category": "home-admin",
   "function": "planning",
-  "format": "story"
+  "format": "story",
+  "place": "{郵便局|ゆうびんきょく}"
  },
  {
   "id": "2026-12-12",
   "topic": "Asked to sing at the town contest",
   "category": "entertainment",
   "function": "politeness",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{公民館|こうみんかん}"
  },
  {
   "id": "2026-12-13",
   "topic": "レン's film photos and a secret",
   "category": "tech-internet",
   "function": "reacting",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-14",
   "topic": "A guest running late in the snow",
   "category": "work-volunteering",
   "function": "requesting",
-  "format": "line"
+  "format": "line",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-12-15",
   "topic": "Dream jobs after English class",
   "category": "money-work",
   "function": "describing",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2026-12-16",
   "topic": "Christmas in Spain vs Japan",
   "category": "society-opinions",
   "function": "comparing",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-17",
   "topic": "A lost wallet comes back",
   "category": "safety",
   "function": "opinions",
-  "format": "story"
+  "format": "story",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-18",
   "topic": "Not even hiragana",
   "category": "language",
   "function": "narrating",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-12-19",
   "topic": "Asking レン out for the 24th",
   "category": "hobbies",
   "function": "feelings",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-20",
   "topic": "Burnt yakisoba, paella tonight",
   "category": "food-cooking",
   "function": "hypotheticals",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-21",
   "topic": "Homesick at the kotatsu",
   "category": "feelings",
   "function": "advice",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-22",
   "topic": "No bus, so a taxi on LINE",
   "category": "getting-around",
   "function": "reasons",
-  "format": "line"
+  "format": "line",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2026-12-23",
   "topic": "The whole town knows about tomorrow",
   "category": "review",
   "function": "hearsay",
-  "format": "story"
+  "format": "story",
+  "place": "ゲストハウス{風|かぜ}"
  },
  {
   "id": "2026-12-24",
   "topic": "Christmas Eve: a film with レン",
   "category": "love-relationships",
   "function": "planning",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{長野市|ながのし}"
  },
  {
   "id": "2026-12-25",
   "topic": "A New Year's card for the 田中 family",
   "category": "family-childhood",
   "function": "politeness",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-26",
   "topic": "Year-end supermarket and a date report",
   "category": "shops-eating-out",
   "function": "reacting",
-  "format": "line"
+  "format": "line",
+  "place": "{商店街|しょうてんがい}"
  },
  {
   "id": "2026-12-27",
   "topic": "{澪|みお}'s solo at the year-end concert",
   "category": "school-youth",
   "function": "requesting",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{公民館|こうみんかん}"
  },
  {
   "id": "2026-12-28",
   "topic": "Fox tracks in the snowy orchard",
   "category": "nature-seasons",
   "function": "describing",
-  "format": "line"
+  "format": "line",
+  "place": "りんご{畑|ばたけ}"
  },
  {
   "id": "2026-12-29",
   "topic": "A bad back in the middle of the big clean",
   "category": "health-body",
   "function": "comparing",
-  "format": "story"
+  "format": "book",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2026-12-30",
   "topic": "Buying New Year decorations at the shrine",
   "category": "traditions",
   "function": "opinions",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ原神社|たかのはらじんじゃ}"
  },
  {
   "id": "2026-12-31",
   "topic": "ハナおばあちゃん's legend of New Year's Eve soba",
   "category": "history-samurai",
   "function": "narrating",
-  "format": "text"
+  "format": "text",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2027-01-01",
   "topic": "Frozen pipes on New Year's morning",
   "category": "home-admin",
   "function": "feelings",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2027-01-02",
   "topic": "Mock exam: January",
   "category": "mock",
   "function": "planning",
-  "format": "mock"
+  "format": "mock",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2027-01-03",
   "topic": "Snowshoes, soba and 'what if'",
   "category": "entertainment",
   "function": "hypotheticals",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{戸隠|とがくし}"
  },
  {
   "id": "2027-01-04",
   "topic": "Can I post our date photo?",
   "category": "tech-internet",
   "function": "advice",
-  "format": "line"
+  "format": "line",
+  "place": "{田中|たなか}さんの{家|いえ}"
  },
  {
   "id": "2027-01-05",
   "topic": "Why our snowman fell over",
   "category": "review",
   "function": "reasons",
-  "format": "story"
+  "format": "book",
+  "place": "りんご{畑|ばたけ}"
  },
  {
   "id": "2027-01-06",
   "topic": "Visitors next week, rumours this week",
   "category": "work-volunteering",
   "function": "hearsay",
-  "format": "dialogue"
+  "format": "dialogue",
+  "place": "{鷹ノ原高校|たかのはらこうこう}"
  },
  {
   "id": "2027-01-07",
   "topic": "Sold out of the seven herbs",
   "category": "money-work",
   "function": "politeness",
-  "format": "text"
+  "format": "text",
+  "place": "{商店街|しょうてんがい}"
  }
 ]

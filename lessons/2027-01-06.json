@@ -193,9 +193,16 @@
   "reading": "らいきゃくよう",
   "romaji": "raikyaku-yō",
   "meaning": "for visitors",
-  "where": "A label on the slipper rack at the school entrance, where you change out of your snow boots.",
+  "where": "A label on the slipper rack at the school entrance, where you change out of your snow boots. You'll also see it on visitor parking signs.",
   "breakdown": "{来客|らいきゃく}: 来 come + 客 guest → a visitor; 用 'for use by' → 'for visitors'.",
-  "related": "{職員用|しょくいんよう} = for staff."
+  "related": "{職員用|しょくいんよう} = for staff.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Visitor_parking_area.jpg/960px-Visitor_parking_area.jpg",
+   "by": "運動会プロテインパワー",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Visitor_parking_area.jpg",
+   "pos": "50% 12%"
+  }
  },
  "tip": {
   "mark": "礼",

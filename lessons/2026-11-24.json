@@ -189,7 +189,14 @@
   "meaning": "emergency exit",
   "where": "The green sign with a running man above the classroom door: the door you ran to.",
   "breakdown": "{非常口|ひじょうぐち}: 非 not + 常 usual → {非常|ひじょう} 'emergency', + 口 mouth, opening → 'the emergency opening'.",
-  "related": "{非常ベル|ひじょうベル} = fire alarm bell; {出口|でぐち} = exit."
+  "related": "{非常ベル|ひじょうベル} = fire alarm bell; {出口|でぐち} = exit.",
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Japanese_Square_Old_Style_Exit_Sign.jpg/960px-Japanese_Square_Old_Style_Exit_Sign.jpg",
+   "by": "GeoShira",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Square_Old_Style_Exit_Sign.jpg",
+   "pos": "50% 55%"
+  }
  },
  "tip": {
   "mark": "揺",
