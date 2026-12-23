@@ -834,7 +834,7 @@ rt{font-size:max(.5em,9.5px)}
 .book p.sel{background:var(--mark-on)}
 .book .ava{display:inline-block;width:24px;height:24px;text-indent:0;margin:0 0 6px;vertical-align:middle}
 .book .gl{box-shadow:inset 1.5px 0 0 var(--mark)}
-.book-en{min-height:76px;display:flex;flex-direction:column;gap:6px}
+.book-en{display:flex;flex-direction:column;gap:6px}.book-en[hidden]{display:none}
 /* real sign photos */
 .sign-p{display:block;width:100%;height:230px;object-fit:cover;background:var(--soft)}
 .sign-by{font-size:12px;color:var(--muted);padding:6px 12px 0;text-align:right}.sign-by a{color:inherit}
@@ -1362,7 +1362,8 @@ rt{font-size:max(.5em,9.5px)}
   const SOUND_WHY = {voice:"The difference is ゛: か or が, た or だ.", long:"The difference is length: one short beat or two.", tsu:"The difference is the small っ: a silent beat before the sound.", n:"The difference is ん: it takes a full beat of its own.", yo:"The difference is small ょ (one beat) or big よ (two beats)."};
   const hasVoice = x => x.lid === "sounds" ? !!(audioMaps.sounds && audioMaps.sounds["w:" + plain(x.jp)]) : x.lid <= todayStr();
   const soundPairs = () => SOUNDS.filter(p => hasVoice(p.a) && hasVoice(p.b));
-  function runSounds(box, n, after){
+  // In a lesson the bottom button walks the pairs (inStep); from Review the drill has its own button.
+  function runSounds(box, n, after, inStep){
     const st = store.get("snd", {}), id = p => plain(p.a.jp) + "/" + plain(p.b.jp), weak = p => { const v = st[id(p)] || [0, 0]; return (v[0] + 1) / (v[1] + 2) + v[1] * .06 + Math.random() * .25; };
     const list = soundPairs().map(p => [weak(p), p]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]); let i = 0, right = 0;
     const show = () => {
@@ -1376,11 +1377,13 @@ rt{font-size:max(.5em,9.5px)}
         const k = +b.dataset.w; if (done){ say(k); return; }
         done = true; const ok = k === hit, v = st[id(p)] || [0, 0]; st[id(p)] = [v[0] + (ok ? 1 : 0), v[1] + 1]; store.set("snd", st); if (ok) right++;
         box.querySelectorAll("[data-w]")[hit].classList.add("right"); if (!ok) b.classList.add("wrong");
-        box.querySelector(".sx").innerHTML = `<div class="card"><b>${ok ? "正解！" : "It was " + ruby(ws[hit].jp) + "."}</b> <span class="note">${esc(SOUND_WHY[p.kind] || "")} Tap each word to compare.</span></div><button class="btn primary" style="width:100%">${i + 1 < list.length ? "Next pair" : "See the result"}</button>`;
-        box.querySelector(".sx .btn").onclick = () => { stopAll(); i++; show(); };
+        box.querySelector(".sx").innerHTML = `<div class="card"><b>${ok ? "正解！" : "It was " + ruby(ws[hit].jp) + "."}</b> <span class="note">${esc(SOUND_WHY[p.kind] || "")}</span></div>${inStep ? "" : `<button class="btn primary" style="width:100%">Next</button>`}`;
+        if (!inStep) box.querySelector(".sx .btn").onclick = next;
       });
     };
+    const next = () => { if (i >= list.length) return false; stopAll(); i++; show(); return true; };
     show();
+    return next;
   }
   function castCard(L){
     const people = (L.cast || []).map(id => person(id)).filter(Boolean);
@@ -1438,7 +1441,7 @@ rt{font-size:max(.5em,9.5px)}
       const D = L.dialogue, many = new Set(D.map(d => d.who)).size > 1, quote = (d, i) => (many && (!i || D[i - 1].who !== d.who) ? avatar(d.who, d.speaker) : "") + (d.quote ? `「${ruby(d.jp.replace(/「/g, "『").replace(/」/g, "』"))}」` : ruby(d.jp));
       return `<div class="step">${setting}
         <div class="book" id="book" tabindex="0" lang="ja" aria-label="Book page, read from right to left"><h3>${ruby(L.title_jp || "")}</h3>${L.dialogue.map((d, i) => `<p data-bl="${i}">${quote(d, i)}</p>`).join("")}</div>
-        <div class="card book-en" id="bookEn"><p class="note" style="margin:0">Read down, then to the left. Swipe right to turn the page. Tap a line for its meaning.</p></div>
+        <div class="card book-en" id="bookEn" hidden></div>
         <button class="btn ghost" id="playAll">${ICON_SAY} Read it aloud</button></div>`;
     }
     if (f === "text"){
@@ -1473,7 +1476,7 @@ rt{font-size:max(.5em,9.5px)}
       stage.querySelectorAll("[data-en]").forEach(x => x.classList.add("hid"));
       if (!open){ bub.classList.add("sel"); slot.innerHTML = iconRow(L, i, L.dialogue[i]); stage.querySelector(`[data-en="${i}"]`)?.classList.remove("hid"); }
     };
-    const bk = $("book"), bookLine = (i, en) => { bk.querySelectorAll("p").forEach((p, k) => p.classList.toggle("sel", k === i)); if (en) $("bookEn").innerHTML = `<div>${ruby(L.dialogue[i].en)}</div>${iconRow(L, i, L.dialogue[i])}`; };
+    const bk = $("book"), bookLine = (i, en) => { bk.querySelectorAll("p").forEach((p, k) => p.classList.toggle("sel", k === i)); if (en) $("bookEn").innerHTML = `<div>${ruby(L.dialogue[i].en)}</div>${iconRow(L, i, L.dialogue[i])}`, $("bookEn").hidden = false, $("bookEn").scrollIntoView({behavior:"smooth", block:"nearest"}); };
     if (bk) bk.onclick = e => { if (e.target.closest(".gl,ruby")) return; const p = e.target.closest("[data-bl]"); if (p) bookLine(+p.dataset.bl, true); };
     const pa = $("playAll"); if (pa) pa.onclick = () => playChain(L.id, L.dialogue.filter(d => !d.sticker).map(d => [`d${L.dialogue.indexOf(d)}`, plain(d.jp)]), 350, bk ? i => { bookLine(i); if (i >= 0) bk.querySelectorAll("p")[i].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"}); } : null);
     if (fmtOf(L) === "line") initChat(L);
@@ -2077,7 +2080,7 @@ rt{font-size:max(.5em,9.5px)}
     if (st.type === "warm") runCards($("warm"), {queue:warmQueue.slice(), qi:0, ok:0, again:new Set()}, "Warm-up");
     if (st.type === "dialogue") wireMain(L);
     if (st.type === "listening") wireListening(L);
-    if (st.type === "sounds") runSounds($("snd"), 4);
+    if (st.type === "sounds") sub = {next:runSounds($("snd"), 4, null, true)};
     if (st.type === "phrases") wirePhrases(L);
     if (st.type === "grammar") wireGrammar(L);
     if (st.type === "words") wireWords(L);
@@ -2488,8 +2491,7 @@ rt{font-size:max(.5em,9.5px)}
     page("What you can read now", "読める", `${TS.length > 1 ? `<div class="seg" id="rdT">${TS.map((x, i) => `<button data-i="${i}">${+x.id.slice(5)}月</button>`).join("")}</div>` : ""}
       <div class="rd-n"><b id="rdN"></b><span class="note" id="rdM"></span></div>
       <div><label for="rdR"><b id="rdD"></b></label><input type="range" id="rdR" min="0" max="${span}" value="${span}"></div>
-      <div class="rd" id="rdX" lang="ja"></div><p class="note" id="rdW" style="margin:0"></p>
-      <p class="note" style="margin:0">Drag the date to see it open up. Bold words are in your deck; underlined ones aren't yet, or you missed them last time. Tap an underlined word for its meaning, or a line for its English.</p>`);
+      <div class="rd" id="rdX" lang="ja"></div><p class="note" id="rdW" style="margin:0"></p>`);
     const shown = new Set();
     const draw = () => {
       const T = TS[ti], n = +$("rdR").value, day = addDays(first, n - 1), ws = readWords(T), openW = w => wordOpen(deck, w, day), base = x => (T.base || {})[x] || x;
@@ -2522,8 +2524,7 @@ rt{font-size:max(.5em,9.5px)}
   });
   function renderClass(){
     const t = todayStr(), draft = store.get("classDraft", {}), sel = new Map((draft.g || []).map(x => [x.id || x.p, x])); let day = t;
-    page("Class", "授業", `<p style="margin:0">Note what you did in class. It goes to the front of your reviews for a week.</p>
-      <div class="card cform">
+    page("Class", "授業", `<div class="card cform">
         <div><label for="cD">When</label><input type="date" id="cD" value="${t}" max="${t}"></div>
         <div><label for="cG">Grammar</label><input id="cG" placeholder="だけ, or “not only”" autocomplete="off"><div class="pickg" id="cP"></div></div>
         <div><label for="cW">Words, one per line</label><textarea id="cW" rows="4" lang="ja" placeholder="約束 やくそく promise">${esc(draft.w || "")}</textarea><div id="cL"></div></div>
@@ -2539,7 +2540,7 @@ rt{font-size:max(.5em,9.5px)}
     const hist = () => {
       $("cH").innerHTML = classNotes().slice(0, 8).map((n, i) => { const cs = classCards(n), ok = cs.filter(c => c.streak >= 2).length;
         return `<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="row"><b>${esc(dateJP(n.d))}</b><span class="note">${ok} of ${cs.length} solid</span></div><div style="font-family:var(--jp);font-weight:600">${[...(n.g || []).map(x => x.p), ...(n.w || [])].map(esc).join("、")}</div>
-          ${i === 0 && daysBetween(n.d, t) < 10 ? `<a class="btn ghost" style="display:grid;place-items:center" target="_blank" rel="noopener noreferrer" href="${esc(classURL(n))}">Use it in the next lessons</a><p class="note" style="margin:0">Opens GitHub with this note filled in. Press “Commit changes” there and the next lessons will use it. That page is public, so it holds only the grammar and the words.</p>` : ""}</div>`; }).join("");
+          ${i === 0 && daysBetween(n.d, t) < 10 ? `<a class="btn ghost" style="display:grid;place-items:center" target="_blank" rel="noopener noreferrer" href="${esc(classURL(n))}">Use it in the next lessons</a><p class="note" style="margin:0">Saved on GitHub, where anyone can see it: only the grammar and the words.</p>` : ""}</div>`; }).join("");
     };
     $("cG").oninput = chips; $("cW").oninput = () => { words(); keep(); }; $("cD").onchange = e => { day = e.target.value && e.target.value <= t ? e.target.value : t; };
     $("cP").onclick = e => { const b = e.target.closest("button"); if (!b) return; const D = b.dataset;
