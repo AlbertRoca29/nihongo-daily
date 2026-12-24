@@ -17,13 +17,20 @@
 "w:大学": "audio/sounds/321e291dd36b.mp3",
 "w:天気": "audio/sounds/406d7f04b611.mp3",
 "w:夫": "audio/sounds/c28962035629.mp3",
+"w:定員": "audio/sounds/459d61a457ad.mp3",
 "w:括弧": "audio/sounds/2a2cf8e92642.mp3",
 "w:故障": "audio/sounds/57361961f02e.mp3",
+"w:旗": "audio/sounds/c3b0c8fbf1d1.mp3",
 "w:来て": "audio/sounds/82ead7b08150.mp3",
 "w:柿": "audio/sounds/c4a8cf3b74c7.mp3",
+"w:病院": "audio/sounds/c1e1b7942a6d.mp3",
+"w:禁煙": "audio/sounds/fb13535d2c7e.mp3",
 "w:糸": "audio/sounds/bd0a3b7fb2ff.mp3",
+"w:美容院": "audio/sounds/1cba0d07537c.mp3",
+"w:肌": "audio/sounds/df36bd5eb8fd.mp3",
 "w:肩": "audio/sounds/05a9b38aa3d9.mp3",
 "w:行った": "audio/sounds/daf013a90c06.mp3",
+"w:記念": "audio/sounds/a58d7d18eeb3.mp3",
 "w:買った": "audio/sounds/4efce831eae2.mp3",
 "w:退学": "audio/sounds/7ffa4ae24029.mp3",
 "w:過去": "audio/sounds/fe9ceaedd7eb.mp3",
@@ -33,5 +40,6 @@
 "w:雪": "audio/sounds/66d796d108ab.mp3",
 "w:電気": "audio/sounds/08b698f28172.mp3",
 "w:音": "audio/sounds/d859d44c4830.mp3",
-"w:高校": "audio/sounds/a52a77bd1c7c.mp3"
+"w:高校": "audio/sounds/a52a77bd1c7c.mp3",
+"w:黒": "audio/sounds/141328ff2e80.mp3"
 }
