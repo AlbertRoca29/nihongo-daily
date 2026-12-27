@@ -417,6 +417,9 @@ img.ava{object-fit:cover;padding:0;background:var(--soft)}
 .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--rule)}
 .lrow:last-child{border-bottom:0;padding-bottom:0}
 .lrow:first-child{padding-top:0}
+.mt-tile{display:flex;align-items:center;gap:12px}.mt-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.mt-tx b{font-family:var(--jp);font-size:16px}.mt-tx small{color:var(--muted);font-size:13px;line-height:1.4}
+.mt-log{display:flex;gap:10px;font-size:15px;line-height:1.55}.mt-log b{flex:none;font-family:var(--jp);color:var(--muted);font-size:13px;padding-top:2px;min-width:44px}
+.mt-who{font-size:12px;font-weight:700;color:var(--muted);font-family:var(--jp)}
 .lrow .st{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ghost);font-size:13px;font-weight:700;color:var(--muted)}
 .lrow .st.done{background:var(--good);color:var(--on-good)}
 .h-wait{font-size:13px;color:var(--muted);line-height:1.4}
@@ -2300,13 +2303,21 @@ rt{font-size:max(.5em,9.5px)}
     hideGloss(); stopAll();
     const h = decodeURIComponent(location.hash.slice(1));
     if (lessons.some(l => l.id === h)) return open(h);
-    const pages = {review:renderReview, saved:renderSaved, kanji:renderKanjiPage, reading:renderReading, class:renderClass, lessons:renderLessons, settings:renderSettings, people:renderPeople};
+    const pages = {matome:renderMatome, review:renderReview, saved:renderSaved, kanji:renderKanjiPage, reading:renderReading, class:renderClass, lessons:renderLessons, settings:renderSettings, people:renderPeople};
     if (pages[h]) return pages[h]();
     renderHome();
   }
   /* bookmark: a lesson you skip isn't used up. It waits, and the app continues from the oldest one you haven't done
      (counting from the first lesson you ever finished), like a book. */
-  const waiting = () => { const d = doneMap(), ks = Object.keys(d).sort(); if (!ks.length) return []; return lessons.filter(l => l.id >= ks[0] && !d[l.id]); };
+  /* catch-up: a lesson you haven't done that is more than 14 days old leaves the bookmark and the line,
+     and waits in a まとめ (one per week): story recap, its key phrase and best lines, one grammar question each */
+  const STALE_DAYS = 14;
+  const packedMap = () => store.get("packed", {});
+  const staleCut = () => addDays(todayStr(), -STALE_DAYS);
+  const staleList = () => { const d = doneMap(), p = packedMap(), ks = Object.keys(d).sort(), cut = staleCut(); if (!ks.length) return []; return lessons.filter(l => l.id >= ks[0] && l.id < cut && !d[l.id] && !p[l.id]); };
+  const weekOf = id => { const d = new Date(id + "T12:00:00"); return addDays(id, -((d.getDay() + 6) % 7)); };
+  const matomePacks = () => { const g = []; staleList().forEach(l => { const w = weekOf(l.id); if (g.length && g[g.length - 1].w === w) g[g.length - 1].ls.push(l); else g.push({w, ls:[l]}); }); return g; };
+  const waiting = () => { const d = doneMap(), p = packedMap(), ks = Object.keys(d).sort(), cut = staleCut(); if (!ks.length) return []; return lessons.filter(l => l.id >= ks[0] && l.id >= cut && !d[l.id] && !p[l.id]); };
   // the story log and LINE statuses are revealed up to the lesson you're on, so skipped lessons stay unspoiled
   function applyStory(){
     const C = window.__C; if (!C) return;
@@ -2316,7 +2327,7 @@ rt{font-size:max(.5em,9.5px)}
     window.__log.forEach(e => Object.entries(e.status_upd || {}).forEach(([id, f]) => { const c = castById[id]; if (c && f){ if (typeof f.status === "string") c.status = f.status; if (typeof f.where === "string") c.where = f.where; } }));
   }
   const nextLesson = () => waiting()[0] || lessons[lessons.length - 1];
-  const lessonStatus = id => doneMap()[id] ? {cls:"done", mark:"✓", label:"Done"} : store.get("pos:" + id, 0) > 0 ? {cls:"half", mark:"…", label:"In progress"} : {cls:"", mark:"", label:"New"};
+  const lessonStatus = id => doneMap()[id] ? {cls:"done", mark:"✓", label:"Done"} : packedMap()[id] ? {cls:"done", mark:"ま", label:"Caught up in a まとめ"} : store.get("pos:" + id, 0) > 0 ? {cls:"half", mark:"…", label:"In progress"} : {cls:"", mark:"", label:"New"};
   const FIELD_EMOJI = {"getting-around":"🚌","shops-eating-out":"🛍️","health-body":"🩺","home-admin":"📮","work-volunteering":"🧑‍🌾","safety":"⚠️","food-cooking":"🍳","feelings":"💭","love-relationships":"💞","family-childhood":"👨‍👩‍👧","school-youth":"🏫","nature-seasons":"🍁","traditions":"⛩️","history-samurai":"⚔️","entertainment":"🎮","tech-internet":"📱","money-work":"💴","society-opinions":"🗣️","language":"💬","hobbies":"🎨",review:"🔁",news:"📰",mock:"📝",konbini:"🏪",trains:"🚃"};
   /* the line: every lesson is a stop, wherever the story goes. Places are just names in lessons/index.json. */
   const stopsHTML = (list, more) => {
@@ -2364,7 +2375,7 @@ rt{font-size:max(.5em,9.5px)}
     if (!lessons.length){ el.innerHTML = `<div class="empty step"><h2>Your first lesson arrives tomorrow morning</h2></div>`; return; }
     const wait = waiting(), latest = nextLesson(), isToday = latest.id === t, behind = wait.length && !isToday;
     const s = streak(), due = dueToday().length, deck = Object.values(getDeck());
-    const days = [...Array(7)].map((_, i) => addDays(t, i - 6)), st = lessonStatus(latest.id), earlier = lessons.filter(l => l.id !== latest.id).reverse().slice(0, 5), sk = sekki(t), rt = readNow(), cn = classNotes()[0];
+    const days = [...Array(7)].map((_, i) => addDays(t, i - 6)), st = lessonStatus(latest.id), stale = new Set(staleList().map(l => l.id)), packs = matomePacks(), earlier = lessons.filter(l => l.id !== latest.id && !stale.has(l.id)).reverse().slice(0, 5), sk = sekki(t), rt = readNow(), cn = classNotes()[0];
     const off = store.get("offline", null);
     const kicker = behind ? "次のレッスン" : isToday ? (latest.category === "news" ? "今日のニュース" : latest.format === "mock" ? "今月の模試" : "今日のレッスン") : "最新のレッスン";
     el.innerHTML = `<div class="step" style="gap:12px">
@@ -2379,6 +2390,7 @@ rt{font-size:max(.5em,9.5px)}
         <div class="board-en">${esc(latest.topic)}</div>
         <div class="hero-meta"><span id="heroGram" hidden></span><span id="heroKanji" hidden></span><span id="heroRadio" hidden role="button" data-radio="${esc(latest.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Radio</span></div>
         <div class="h-go"><div class="h-left" id="heroLeft"></div><span class="h-btn">${st.cls === "done" ? "Open" : st.cls === "half" ? "Continue" : "Start"}</span></div></a>
+      ${packs.length ? `<a class="card mt-tile" href="#matome"><span class="hanko">ま</span><span class="mt-tx"><b>まとめ · ${esc(dateJP(packs[0].ls[0].id))}–${esc(dateJP(packs[0].ls[packs[0].ls.length - 1].id))}</b><small>${packs[0].ls.length} lesson${packs[0].ls.length > 1 ? "s" : ""} you missed, packed in one · about ${Math.max(5, packs[0].ls.length * 2 + 2)} min${packs.length > 1 ? ` · ${packs.length - 1} more week${packs.length > 2 ? "s" : ""} after this` : ""}</small></span></a>` : ""}
       <div class="card streak2"><span class="sn"><b>${s.cur}</b><small>日連続</small></span><i class="vr"></i>
         <div class="week">${days.map(d => `<div class="d ${s.a[d] ? "on" : ""} ${d === t ? "today" : ""}"><i>✓</i>${"日月火水木金土"[new Date(d + "T12:00:00").getDay()]}</div>`).join("")}</div></div>
       <div class="tiles">
@@ -2672,6 +2684,61 @@ rt{font-size:max(.5em,9.5px)}
     page("All lessons", "線", Object.entries(byMonth).map(([m, ls]) => `<div class="label" style="font-family:var(--jp)">${esc(m)}</div>${stopsHTML(ls)}`).join(""));
     fillTitles($("page"));
   }
+  /* まとめ: the missed lessons of one week in a single short session */
+  async function renderMatome(){
+    stopAll();
+    const P = matomePacks()[0], home = `<a class="btn primary" href="#" style="width:100%;box-sizing:border-box">Back to home</a>`;
+    if (!P){ page("Catch-up", "まとめ", `<div class="card" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span class="hanko">済</span><h3 style="margin:0;font-size:20px">Nothing waiting</h3></div>${home}`); return; }
+    page("Catch-up", "まとめ", `<p class="sub" style="margin:0">${esc(dateJP(P.ls[0].id))}–${esc(dateJP(P.ls[P.ls.length - 1].id))} · ${P.ls.length} lesson${P.ls.length > 1 ? "s" : ""}</p><div id="mt" style="display:flex;flex-direction:column;gap:10px"><div class="card"><p class="note" style="margin:0">…</p></div></div>`);
+    const box = $("mt");
+    let Ls; try{ Ls = await Promise.all(P.ls.map(m => loadLesson(m.id))); }catch{ box.innerHTML = `<div class="card"><p style="margin:0">Can't load these lessons. Check your connection and try again.</p></div>${home}`; return; }
+    if (!$("mt")) return;
+    const real = Ls.filter(L => L.format !== "mock"), ids = new Set(P.ls.map(l => l.id));
+    const log = ((window.__C && window.__C.log) || []).filter(e => ids.has(e.date));
+    const line = (L, ref, x, who) => `<div class="tapen" data-tapen>${who ? `<div class="mt-who">${esc(plain(who))}</div>` : ""}<div class="bubble-row"><div class="gline">${ruby(x.jp)}</div><button class="play" data-lid="${esc(L.id)}" data-play="${esc(ref)}|${esc(plain(x.jp))}" aria-label="Play">${ICON_SAY}</button></div><div class="en" hidden>${ruby(x.en || "")}</div></div>`;
+    const best = L => {
+      const D = L.dialogue || [], ok = i => D[i] && D[i].jp && !D[i].sticker;
+      const fromG = ((L.grammar && L.grammar.src) || []).map(r => /^d(\d+)$/.exec(r)).filter(Boolean).map(m => +m[1]).filter(ok);
+      const pick = [...new Set([...fromG, ...D.map((_, i) => i).filter(ok)])].slice(0, 2).sort((a, b) => a - b);
+      return pick.map(i => line(L, "d" + i, D[i], D[i].speaker));
+    };
+    const keepOf = L => (Array.isArray(L.keep) && L.keep.length ? L.keep : ["p0"]).map(r => [r, lineOf(L, r)]).filter(x => x[1] && x[1].jp).slice(0, 2);
+    const cards = [];
+    if (log.length) cards.push(`<div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="label">What happened</span>${log.map(e => `<div class="mt-log"><b>${esc(dateJP(e.date))}</b><span>${ruby(firstSentence(e.summary))}</span></div>`).join("")}</div>`);
+    real.forEach(L => cards.push(`<div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row" style="justify-content:flex-start;gap:8px"><span class="emo">${FIELD_EMOJI[L.category] || "📖"}</span><span class="label">${esc(dateJP(L.id))}${L.place ? " · " + ruby(L.place) : ""}</span></div>
+        <div style="font-family:var(--jp);font-size:19px;font-weight:700">${ruby(L.title_jp || L.topic)}</div>
+        ${keepOf(L).map(([r, x]) => line(L, r, x)).join("")}
+        ${best(L).join("")}
+        ${L.grammar && L.grammar.pattern ? `<div class="row" style="justify-content:flex-start"><mark class="gm">${ruby(L.grammar.pattern)}</mark><span class="note" style="margin-left:8px">${esc(L.grammar.meaning || "")}</span></div>` : ""}</div>`));
+    const quiz = real.filter(L => L.grammar && L.grammar.quiz && L.grammar.quiz.question && (L.grammar.quiz.options || []).length >= 2);
+    let i = 0;
+    const finish = () => {
+      const p = packedMap(), t = todayStr(); let n = 0;
+      Ls.forEach(L => { if (L.format !== "mock"){ n += addLessonToDeck(L); if (L.kanji_study) markKanji(L.kanji_study, "seen"); } if (!p[L.id]) p[L.id] = t; logDay("l", L.id); });
+      store.set("packed", p); applyStory();
+      const more = matomePacks()[0];
+      box.innerHTML = `<div class="card done-c" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span class="hanko">済</span><h3 style="margin:0;font-size:20px">お疲れ様！</h3><p style="margin:0">${n ? `${n} card${n > 1 ? "s" : ""} added to your review.` : "Their cards were already in your review."}</p></div>
+        ${more ? `<a class="btn ghost" href="#" id="mtMore" style="width:100%;box-sizing:border-box">Next まとめ · ${esc(dateJP(more.ls[0].id))}–${esc(dateJP(more.ls[more.ls.length - 1].id))}</a>` : ""}${home}`;
+      const m = $("mtMore"); if (m) m.onclick = e => { e.preventDefault(); renderMatome(); };
+    };
+    const toQuiz = () => {
+      stopAll();
+      if (!quiz.length){ finish(); return; }
+      runQuiz(box, quiz.map(L => { const q = L.grammar.quiz; return {ask:plain(L.grammar.pattern), prompt:`<span style="font-size:20px;font-weight:600">${ruby(q.question)}</span><div class="note" style="font-weight:500;margin-top:6px">${ruby(q.en || "")}</div>`,
+        options:q.options, fmt:o => ruby(o), jpo:true, note:`<span class="jp-mid" style="font-size:16px">${ruby(q.question.replace("＿＿", q.options[0]), {hl:[plain(q.options[0])]})}</span> ${pbtn(["quiz"], ICON_SAY, false, L.id)}`,
+        onWrong:() => { const k = "g:" + L.grammar.id; if (L.category !== "review"){ putCard(k, grammarDef(L, L.grammar), true); paintStars(k); } },
+        wrongNote:ruby(q.explain || ""), rightNote:ruby(q.explain || "")}; }), finish);
+    };
+    const show = () => {
+      stopAll();
+      if (i >= cards.length){ toQuiz(); return; }
+      box.innerHTML = `${cards[i]}<div class="row" style="justify-content:center"><span class="count">${i + 1}/${cards.length}</span></div><button class="btn primary" id="mtNext" style="width:100%">${i < cards.length - 1 ? "Next" : quiz.length ? "Grammar check" : "Finish"}</button>`;
+      $("mtNext").onclick = () => { i++; show(); $("page").scrollTop = 0; };
+    };
+    box.onclick = e => { if (e.target.closest("button,a,[data-play]")) return; const tl = e.target.closest("[data-tapen]"); if (tl){ const en = tl.querySelector(".en"); en.hidden = !en.hidden; } };
+    show();
+  }
   /* People: your LINE friends list */
   function renderPeople(){
     const log = window.__log || [], met = {}, last = {};
@@ -2776,7 +2843,7 @@ rt{font-size:max(.5em,9.5px)}
   /* ---------- move progress between devices: no accounts, no server ----------
      "Send" makes a file (share sheet / download) or a text code (copy/paste); "Receive" MERGES it into this device.
      Nothing is overwritten: cards, lessons, streak days and answers from both devices are kept. */
-  const SYNC_KEYS = new Set(["deck", "done", "act", "kstate", "kr", "readings", "mocks", "newday", "class"]);
+  const SYNC_KEYS = new Set(["deck", "done", "packed", "act", "kstate", "kr", "readings", "mocks", "newday", "class"]);
   const SYNC_PRE = ["pos:", "chat:", "chal:", "answer:"];
   const isSynced = k => SYNC_KEYS.has(k) || SYNC_PRE.some(p => k.startsWith(p));
   const isSetting = k => k.startsWith("set:") || k === "furiMode" || k === "chatSound";
@@ -2802,6 +2869,7 @@ rt{font-size:max(.5em,9.5px)}
     switch (k){
       case "deck": return both ? unionBy(a, b, pickCard) : a;
       case "done": return both ? unionBy(a, b, (x, y) => x < y ? x : y) : a;
+      case "packed": return both ? unionBy(a, b, (x, y) => x < y ? x : y) : a;
       case "act": return both ? unionBy(a, b, (x, y) => ({l:[...new Set([...(x.l || []), ...(y.l || [])])], r:Math.max(x.r || 0, y.r || 0)})) : a;
       case "kstate": return both ? unionBy(a, b, orFlags) : a;
       case "kr": return both ? unionBy(a, b, (x, y) => Math.max(+x || 0, +y || 0)) : a;
