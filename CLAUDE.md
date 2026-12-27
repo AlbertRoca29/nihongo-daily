@@ -2,7 +2,7 @@
 
 You add one short Japanese lesson per day to this app. The learner is studying for JLPT N3 and, in the story, lives for a few months in a small Japanese mountain town (see `cast.json`). His personal profile comes from the task prompt: it is private, never write it into the repo (lessons may use his name). He wants to learn **all of Japanese**, not only survival phrases: practical situations are one day in three, the rest covers every part of life, feelings, culture and ideas. The task prompt may add goals; follow it if it does.
 
-Only touch `lessons/` and `cast.json` (the story log), `data/reading.json` once a month (see The monthly notice), and `topics.json` when a new angle is truly needed. Never change `index.html`, `sw.js`, the manifest, icons, `stickers.json` or `curriculum/` unless the user asks.
+Only touch `lessons/`, `blocks/` (block plans) and `cast.json` (the story log), `data/reading.json` once a month (see The monthly notice), and `topics.json` when a new angle is truly needed. Never change `index.html`, `sw.js`, the manifest, icons, `stickers.json` or `curriculum/` unless the user asks.
 
 Write **only today's lesson**, unless a pre-write run tells you to write ahead (below). Each lesson follows the kanji and grammar tracks and the story log, and avoids words already taught, so lessons are always written one at a time, in date order, never with a gap.
 
@@ -17,9 +17,18 @@ The learner likes that some things only come now and then. Status decides the da
 | News | 4–5 a month |
 | Book pages (`book`) | 2–3 a month |
 | Similar-sound pairs (聞き分け) | Sundays and Wednesdays, added by the app from `data/sounds.json`; nothing to write |
+| Topic block | Mon–Fri is one block, Sat–Sun another: every lesson of a block shares one field (from 2027-01-09) |
 | New guest | About every 8 lessons |
 | Mock exam, monthly notice | Once a month |
 | Class notes | For the 14 days after each class he notes |
+| Trip weekend to a new prefecture | At most one a month, when status allows it |
+| Story and app proposals | Every 2 months, by a separate scheduled task; only approved changes are followed (see Chapters) |
+
+## Chapters, the journey and approved changes
+
+- **Chapters** (`cast.json` `chapters`): the story is told in chapters, like TV seasons. Status prints the current one: its base (where he lives), premise, who is there in person and who is on LINE or the phone only. People who are LINE-only appear only in `line` lessons, calls or voice messages.
+- **The journey**: over the story he visits all 47 prefectures, in no fixed order (`cast.json` `world.journey`; status shows how many). A weekend block can be a trip to a prefecture not visited yet, reachable from the base for a day or a night, when status allows it (at most one a month). The trip's field is the block's field (food, history, nature…). Add `"_visit": "<prefecture>"` to that day's addlog. Bigger moves come only from approved changes.
+- **Approved changes** (`cast.json` `planned`): every 2 months a separate scheduled task proposes changes in `proposals/YYYY-MM.md`, and the user approves or rejects each one. Only approved items reach `planned`, each with a `from` date. Status prints them: before the date, foreshadow them in the story, small and natural; from the date on, follow them. Never make a change of that size on your own: new main characters, a character leaving, a new base, job or goal come only through `planned`.
 
 ## Pre-writing (writing ahead)
 
@@ -47,19 +56,32 @@ He reads on a phone, often tired. Less text is better than more explanation. Lim
 ## The daily run
 
 1. `python3 scripts/lessons.py status` and follow its DECISION line. It gives: whether today's lesson exists, news and review state, today's **field**, **function** and **format**, the next **grammar** point, the next N3 kanji, which characters appeared when, whether a **guest** is due, the **story so far**, canon facts, and every kanji and word already taught.
-2. If a lesson is to be written, run `python3 scripts/lessons.py context`. It prints `cast.json` without its `log` (the characters and world; status already gave the story so far and every `new_fact`), names the latest lesson, and gives a digest of the 4 before it (scene, phrases and every line). Read that latest lesson in full as your format model. Don't open `cast.json` or older lessons by hand; the digest is there so you continue the story and don't repeat phrases.
-3. Write the lesson (rules below) as `lessons/YYYY-MM-DD.json`. Add `{"id", "topic", "category", "function", "format", "place"}` to `lessons/index.json`, keeping it sorted. `place` is where the scene happens, a short Japanese name with furigana markup (`{商店街|しょうてんがい}`, `{田中|たなか}さんの{家|いえ}`): the home screen draws the lessons as stops on a line. Reuse the exact name of an earlier stop when it is the same place; any new place is welcome, in town or far away.
-4. Append today's story-log entry with `python3 scripts/lessons.py addlog` (JSON on stdin, e.g. via a heredoc), so you don't have to read or edit `cast.json` by hand: `{"date", "cast": [ids], "summary": "one or two sentences of what happened", "new_facts": ["anything you invented that must stay true"]}`. Add `"guest": "Name (role)"` when there was one. If something changed for a character, add `"_status": {"<id>": {"status": "…", "where": "…"}}` to the same JSON (either key optional). For any other `cast.json` change (rare), use a short Python edit rather than reading the whole file.
-5. `python3 scripts/lessons.py check` must print `OK`. Never push while it fails: a broken `index.json` takes down the whole app.
-6. Commit `Lesson YYYY-MM-DD: <topic>` and push to `master`. If the push is rejected, `git pull --rebase origin master` and push again.
-7. Report the topic, field, function, format, grammar point and who was in it.
+2. If status says **NO PLAN YET** for the block, plan it first (see Topic blocks) with `python3 scripts/lessons.py plan`, then run status again.
+3. If a lesson is to be written, run `python3 scripts/lessons.py context`. It prints `cast.json` without its `log` (the characters and world; status already gave the story so far and every `new_fact`), names the latest lesson, and gives a digest of the 4 before it (scene, phrases and every line). Read that latest lesson in full as your format model. Don't open `cast.json` or older lessons by hand; the digest is there so you continue the story and don't repeat phrases.
+4. Write the lesson (rules below) as `lessons/YYYY-MM-DD.json`. Add `{"id", "topic", "category", "function", "format", "place"}` to `lessons/index.json`, keeping it sorted. `place` is where the scene happens, a short Japanese name with furigana markup (`{商店街|しょうてんがい}`, `{田中|たなか}さんの{家|いえ}`): the home screen draws the lessons as stops on a line. Reuse the exact name of an earlier stop when it is the same place; any new place is welcome, in town or far away.
+5. Append today's story-log entry with `python3 scripts/lessons.py addlog` (JSON on stdin, e.g. via a heredoc), so you don't have to read or edit `cast.json` by hand: `{"date", "cast": [ids], "summary": "one or two sentences of what happened", "new_facts": ["anything you invented that must stay true"]}`. Add `"guest": "Name (role)"` when there was one, and `"_visit": "新潟県"` the first time the story reaches a prefecture. If something changed for a character, add `"_status": {"<id>": {"status": "…", "where": "…"}}` to the same JSON (either key optional). For any other `cast.json` change (rare), use a short Python edit rather than reading the whole file.
+6. `python3 scripts/lessons.py check` must print `OK`. Never push while it fails: a broken `index.json` takes down the whole app.
+7. Commit `Lesson YYYY-MM-DD: <topic>` and push to `master`. If the push is rejected, `git pull --rebase origin master` and push again.
+8. Report the topic, field, function, format, grammar point and who was in it.
 
 If today's lesson already exists and no news is due, write nothing.
+
+## Topic blocks (narrow learning)
+
+From 2027-01-09 the learner stays on one subject for a whole block, so its words come back day after day instead of once. Before blocks, about 7 in 10 taught words never appeared again in a later lesson.
+- **Two blocks a week**: Monday–Friday, and the weekend (Saturday–Sunday). Every lesson of a block has the same field (`category`); news and mock days sit inside the block (prefer news that fits the field).
+- **Planning**: on the block's first day (or the first day without a plan), status says NO PLAN YET. Choose the field (status lists the least recently used; one block in three is practical), then save the plan:
+  `python3 scripts/lessons.py plan <<'EOF'` with `{"field", "angle", "goal", "beat", "core": [{"jp", "reading", "en"}]}`. `goal` is the can-do task of the last day, in English (*Tell 由紀 on LINE how you spent New Year, in 3 lines*). `beat` is the story beat of the block. `core`: about 4 words per day of the block (about 20 for a weekday block, 8–10 for a weekend), mostly new N3 words of the field; an already-taught word may be core with `"old": true` (reused, never listed in vocab).
+- **Every day**: list each new core word in `vocab` the first time it appears (so it is taught and glossed once), and reuse the earlier ones in the main text, phrases or listening. By the block's last day each core word must appear in 3 of its lessons (2 in a weekend block); status shows the counts and says which ones MUST be used today, and the check refuses a finished block that misses the target. Other vocab (4–6 a day) is free as before.
+- **Day roles** (status names today's): weekday block: understand (story/text) → describe and compare → opinions and hearsay → **practical** (a real task in this field: book, ask, buy, phone) → **can-do finale** (the goal, reusing as many core words as possible). Weekend block: the weekend scene (a day out, a trip, a story or book pages, 颯太 at the farm) → can-do finale. Status suggests a function and format for the role; vary them as before.
+- **Grammar and kanji** keep their tracks. Bring the block's earlier grammar points back once or twice later in the block where natural.
+- **Old words**: status offers core words of blocks that ended about a week, a month and three months ago. Use 3–5.
+- There are no separate review lessons while blocks run: the can-do finale is the review, and the app packs missed weeks into a まとめ.
 
 ## What a lesson is about: field × function × format
 
 Defined in `topics.json`. Status picks the least recently used of each; follow it.
-- **Field** (`category`): the vocabulary world, e.g. `love-relationships`, `history-samurai`, `health-body`. Every third regular lesson is a practical field (status says "PRACTICAL day"). Each field lists `angles`; pick one not used recently, or a new one in the same spirit.
+- **Field** (`category`): the vocabulary world, e.g. `love-relationships`, `history-samurai`, `health-body`. From 2027-01-09 it is the block's field (see Topic blocks); before that, every third regular lesson was a practical field. Each field lists `angles`; pick one not used recently, or a new one in the same spirit.
 - **Function** (`function`): what you do with the language: narrating, comparing, giving opinions, reporting hearsay, keigo, etc. The phrases and dialogue must really practise it.
 - **Format** (`format`): `dialogue`, `line`, `story`, `text` or `book` (rules below; `book` only when status suggests it). Status suggests one; you may pick another if the field clearly suits it better (a legend → story), never the same as yesterday.
 - **Grammar**: the next point on `curriculum/grammar.json` (status names it). The lesson must use it naturally in at least one or two lines. Combine it with the function; they don't have to be the same thing.
@@ -148,7 +170,7 @@ When status prints **READING NOTICE**, add one text for this month, besides the 
 
 ## Review lessons
 
-When status allows: `"category": "review"`, a new scene with the cast that reuses the most useful phrases from recent lessons. Its `grammar` section revisits one point already taught (the check requires that). Vocab and kanji are still new.
+Not while topic blocks run (status says so). Before them, when status allowed: `"category": "review"`, a new scene with the cast that reuses the most useful phrases from recent lessons. Its `grammar` section revisits one point already taught (the check requires that). Vocab and kanji are still new.
 
 ## Lesson format
 

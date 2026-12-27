@@ -12,8 +12,44 @@
    "nagano-city": "Real city. Ren lives and works there. Sōta lives there with his parents."
   },
   "story_start": "The first three lessons (2–4 Nov 2026) were before the cast existed: the learner travelled to Takanohara and found his way to Guesthouse Kaze, where he stays his first nights. On 4 Nov Tanaka-san picked him up and brought him to the farm. The other characters are met naturally over the following weeks; Ren comes in only after the learner has settled (not before mid-November).",
-  "calendar": "Lessons follow the real date and season in Nagano: apple harvest and autumn leaves in November, first snow and 忘年会 in December, New Year at the Tanaka house, ski season, plum then cherry blossoms in April, rice planting in May, rainy season, summer festival (the town's {鷹祭り|たかまつり} on the first weekend of August, honouring Hayato), Obon."
+  "calendar": "Lessons follow the real date and season in Nagano: apple harvest and autumn leaves in November, first snow and 忘年会 in December, New Year at the Tanaka house, ski season, plum then cherry blossoms in April, rice planting in May, rainy season, summer festival (the town's {鷹祭り|たかまつり} on the first weekend of August, honouring Hayato), Obon.",
+  "journey": {
+   "goal": "Visit all 47 prefectures over the story, in no fixed order: trip weekends from the base, and new bases when a chapter moves",
+   "visited": [
+    {
+     "pref": "東京都",
+     "date": "2026-11-02"
+    },
+    {
+     "pref": "長野県",
+     "date": "2026-11-04"
+    }
+   ]
+  }
  },
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": "{鷹ノ原|たかのはら}の{冬|ふゆ}",
+   "from": "2026-11-02",
+   "base": "{鷹ノ原|たかのはら} ({長野県|ながのけん})",
+   "premise": "Volunteering on the 田中 apple farm and at ゲストハウス風, helping in 佐藤先生's English class; first winter, first snow, first love with レン.",
+   "in_person": [
+    "tanaka",
+    "keiko",
+    "kenta",
+    "sato",
+    "mio",
+    "hana",
+    "sota",
+    "ren"
+   ],
+   "remote": [
+    "yuki"
+   ]
+  }
+ ],
+ "planned": [],
  "cast": [
   {
    "id": "tanaka",
@@ -268,6 +304,23 @@
    "where": "{伝説|でんせつ}",
    "status_base": "",
    "where_base": "{伝説|でんせつ}"
+  }
+ ],
+ "others": [
+  {
+   "id": "keiko",
+   "name": "恵子さん",
+   "name_jp": "{恵子|けいこ}さん",
+   "role": "田中さん's wife",
+   "aliases": [
+    "Keiko",
+    "恵子"
+   ],
+   "color": "#e07a3f",
+   "status": "ただいま、{鷹ノ原|たかのはら}",
+   "where": "{鷹ノ原|たかのはら}",
+   "status_base": "ただいま、{鷹ノ原|たかのはら}",
+   "where_base": "{鷹ノ原|たかのはら}"
   }
  ],
  "guests": {
@@ -1257,23 +1310,6 @@
     "In 2027 the 七草 sets at 八百勝 cost 398 yen (tax included); supply was low because of the year-end cold wave.",
     "石井さん put a 七草 set aside for アルちゃん to collect at 3 p.m. on 7 Jan; the 田中 household ate 七草がゆ that evening."
    ]
-  }
- ],
- "others": [
-  {
-   "id": "keiko",
-   "name": "恵子さん",
-   "name_jp": "{恵子|けいこ}さん",
-   "role": "田中さん's wife",
-   "aliases": [
-    "Keiko",
-    "恵子"
-   ],
-   "color": "#e07a3f",
-   "status": "ただいま、{鷹ノ原|たかのはら}",
-   "where": "{鷹ノ原|たかのはら}",
-   "status_base": "ただいま、{鷹ノ原|たかのはら}",
-   "where_base": "{鷹ノ原|たかのはら}"
   }
  ]
 }

@@ -71,6 +71,88 @@ STICKERS = ROOT / "stickers.json"
 LATIN = re.compile(r"[A-Za-z]")
 
 
+# --- topic blocks (narrow learning): Mon-Fri is one block, Sat-Sun another; every lesson of a block shares one field
+BLOCKS = ROOT / "blocks"
+BLOCKS_FROM = "2027-01-09"   # the first block starts after the pre-written lessons
+WEEKEND_FROM = 5             # Monday=0: Saturday and Sunday form the weekend block
+CORE_NEED = 3                # each core word appears in at least this many lessons of its block (fewer if the block is shorter)
+PRACTICAL_BLOCK_EVERY = 3    # one block in three is on a practical field
+TRIP_EVERY_DAYS = 28         # at most one trip weekend to a new prefecture in this many days (unless the chapter says otherwise)
+ROLE = {
+    "understand": ("understand it: meet the field and the first core words (story, text or book)", ["story", "text", "book"], ["narrating", "describing"]),
+    "describe": ("describe and compare: the learner uses the core words in conversation", ["dialogue", "line"], ["describing", "comparing"]),
+    "opinions": ("opinions and hearsay about the field", ["line", "dialogue"], ["opinions", "hearsay", "reacting"]),
+    "practical": ("PRACTICAL: a real task in this field (book, ask, buy, phone, fill in), polite where it would be", ["dialogue", "text", "line"], ["requesting", "politeness", "planning"]),
+    "scene": ("the weekend scene: a day out, a trip, a story or book pages, in the block's field", ["story", "book", "line", "dialogue"], ["narrating", "planning", "describing"]),
+    "cando": ("CAN-DO finale: the block's goal, reusing as many core words as possible (a mini review)", ["dialogue", "line", "text"], ["advice", "feelings", "hypotheticals", "reasons", "opinions"]),
+}
+PREFECTURES = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+               "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県",
+               "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
+               "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+
+
+def block_of(day):
+    """(block id = its first date, kind, every date of the block)."""
+    d = dt.date.fromisoformat(day)
+    wd = d.weekday()
+    if wd >= WEEKEND_FROM:
+        start, n, kind = d - dt.timedelta(days=wd - WEEKEND_FROM), 7 - WEEKEND_FROM, "weekend"
+    else:
+        start, n, kind = d - dt.timedelta(days=wd), WEEKEND_FROM, "weekday"
+    return start.isoformat(), kind, [(start + dt.timedelta(days=i)).isoformat() for i in range(n)]
+
+
+def load_plan(bid):
+    p = BLOCKS / f"{bid}.json"
+    return load_json(p) if p.exists() else None
+
+
+def all_plans():
+    return [load_json(p) for p in sorted(BLOCKS.glob("*.json"))] if BLOCKS.exists() else []
+
+
+def plan_days(plan):
+    _, _, dates = block_of(plan["id"])
+    return [d for d in dates if d >= plan.get("from", plan["id"])]
+
+
+def roles_for(kind, n):
+    if kind == "weekend":
+        return ["scene", "cando"][:n] if n > 1 else ["scene"]
+    mid = {1: [], 2: [], 3: ["practical"], 4: ["describe", "practical"], 5: ["describe", "opinions", "practical"]}[min(n, 5)]
+    return ["cando"] if n == 1 else ["understand"] + mid + ["cando"]
+
+
+def core_stem(w):
+    w = plain(w)
+    if w.endswith("する") and len(w) > 2:
+        return w[:-2]
+    if len(w) >= 2 and w[-1] in "うくぐすつぬぶむるい" and KANJI.search(w):
+        return w[:-1]
+    return w
+
+
+def lesson_text(L):
+    parts = [x.get("jp", "") for x in (L.get("phrases") or []) + (L.get("dialogue") or []) if isinstance(x, dict)]
+    parts += [x.get("jp", "") for x in ((L.get("listening") or {}).get("lines") or []) if isinstance(x, dict)]
+    return plain(" ".join(str(p) for p in parts))
+
+
+def core_counts(plan):
+    """{core word: [dates of block lessons whose text uses it]} for the lessons written so far."""
+    out = {plain(c["jp"]): [] for c in plan.get("core", [])}
+    for d in plan_days(plan):
+        p = LESSONS / f"{d}.json"
+        if not p.exists():
+            continue
+        t = lesson_text(load_json(p))
+        for w in out:
+            if core_stem(w) in t:
+                out[w].append(d)
+    return out
+
+
 def load_topics():
     """-> (topics dict, set of every valid category id)."""
     T = load_json(TOPICS)
@@ -673,6 +755,46 @@ def check_mock(lid, L, errs):
                 errs.append(f"{lid}: {w}.listen must point to a listening line (l0, l1…)")
 
 
+def check_blocks(errs, idx, topic_ids):
+    """Block plans: valid, every lesson of the block on the block's field, and by its last day every core word used enough."""
+    by_id = {e["id"]: e for e in idx if isinstance(e, dict) and "id" in e}
+    fields = {f["id"] for f in load_topics()[0]["fields"]}
+    for plan in all_plans():
+        bid = plan.get("id", "?")
+        try:
+            first, kind, _ = block_of(bid)
+        except Exception:
+            errs.append(f"blocks/{bid}.json: bad id")
+            continue
+        if first != bid:
+            errs.append(f"blocks/{bid}.json: a block id is its Monday or Saturday")
+            continue
+        if plan.get("field") not in fields:
+            errs.append(f"blocks/{bid}.json: field '{plan.get('field')}' is not a field in topics.json")
+        core = plan.get("core") or []
+        if not core or not all(isinstance(c, dict) and c.get("jp") and c.get("reading") and c.get("en") for c in core):
+            errs.append(f"blocks/{bid}.json: core must be a list of {{jp, reading, en}}")
+            continue
+        days = plan_days(plan)
+        for d in days:
+            e = by_id.get(d)
+            if e and e.get("category") not in ("news", "mock") and e.get("category") != plan.get("field"):
+                errs.append(f"{d}: belongs to the {plan.get('field')} block of {bid} (category must be '{plan.get('field')}')")
+        written = [d for d in days if d in by_id and by_id[d].get("category") != "mock"]
+        if days and days[-1] in by_id and written:
+            need = min(CORE_NEED, len(written))
+            counts = core_counts(plan)
+            low = [f"{w} ({len(v)})" for w, v in counts.items() if len(v) < need]
+            if low:
+                errs.append(f"block {bid} is complete but these core words appear in fewer than {need} of its lessons: {'、'.join(low)} (use them in the last lesson)")
+            vocab = set()
+            for d in written:
+                vocab |= {plain(str(v.get("jp", ""))) for v in load_json(LESSONS / f"{d}.json").get("vocab") or [] if isinstance(v, dict)}
+            missing = [plain(c["jp"]) for c in core if not c.get("old") and plain(c["jp"]) not in vocab]
+            if missing:
+                errs.append(f"block {bid}: core words never listed in any of its lessons' vocab: {'、'.join(missing)}")
+
+
 def cmd_check(args):
     errs = []
     try:
@@ -764,6 +886,10 @@ def cmd_check(args):
                 errs.append(f"{lid}: vocab '{word}' was already taught on {taught_v[word]}")
             elif word:
                 taught_v[word] = lid
+    try:
+        check_blocks(errs, idx, topic_ids)
+    except Exception as e:
+        errs.append(f"blocks/: {e}")
     if errs:
         print("FAIL\n- " + "\n- ".join(errs))
         return 1
@@ -867,14 +993,71 @@ def cmd_status(args):
     since_guest = new_count - (last_guest_pos + 1)
     guest_due = since_guest >= GUEST_EVERY - 1 or (not guests and new_count >= GUEST_EVERY - 1)
 
+    # --- topic blocks: the whole block shares one field; each day has a role
+    blocks_on = today >= BLOCKS_FROM
+    plan, block_field, role, days_p, pos, core_low = None, None, None, [], 0, []
+    if blocks_on:
+        review_ok = False   # reviews live in each block's can-do finale and in the app's まとめ
+        bid, bkind, bdates = block_of(today)
+        plan = load_plan(bid)
+        prev_plans = [x for x in all_plans() if x["id"] < bid]
+        k = PRACTICAL_BLOCK_EVERY - 1
+        practical_due = len(prev_plans) >= k and not any(x.get("practical") for x in prev_plans[-k:])
+        group = [f for f in fields if f["practical"] == practical_due]
+        group.sort(key=lambda f: (last_field.get(f["id"], ""), order[f["id"]]))
+        days_p = plan_days(plan) if plan else [d for d in bdates if d >= today]
+        roles = roles_for(bkind, len(days_p))
+        pos = days_p.index(today) if today in days_p else 0
+        role = roles[min(pos, len(roles) - 1)]
+        _, role_fmts, role_fns = ROLE[role]
+        fns = [f for f in fns if f["id"] in role_fns] or fns
+        fmt = next((f for f in role_fmts if f != last_fmt), role_fmts[0])
+        if fmt == "story" and since_book >= BOOK_AFTER and "book" in role_fmts:
+            fmt = "book"
+        block_field = plan["field"] if plan else group[0]["id"]
+        # old words: core words of blocks that ended about a week, a month and three months ago
+        spaced = []
+        for x in all_plans():
+            ago = (d0 - dt.date.fromisoformat(plan_days(x)[-1])).days
+            if 6 <= ago <= 8 or 27 <= ago <= 34 or 85 <= ago <= 95:
+                spaced += [plain(c["jp"]) for c in x.get("core", [])]
+        if spaced:
+            old_words = spaced
+
     print(f"Today: {today} ({dt.date.fromisoformat(today).strftime('%A')}; Sōta is only at the farm on weekends and school holidays)")
     print(f"Today's lesson: {'exists (' + today_entry['topic'] + ')' if today_entry else 'not written yet'}")
     print(f"Pre-written upcoming lessons: {len(upcoming)}" + (f" (last {upcoming[-1]['id']})" if upcoming else ""))
     print(f"Last news lesson: {news[-1] if news else 'none yet'} -> {days} days ago -> news {news_state}")
-    print(f"Review allowed: {'yes' if review_ok else 'no'} ({since_review} lessons since last review)")
+    print("Review lessons: none while topic blocks run (each block ends with a can-do review; the app packs missed weeks in a まとめ)" if blocks_on
+          else f"Review allowed: {'yes' if review_ok else 'no'} ({since_review} lessons since last review)")
     print()
-    print(f"FIELD: {'PRACTICAL day' if practical_due else 'wide day (not practical)'}. Least recently used: "
-          + "; ".join(f"{f['id']} ({last_field.get(f['id'], 'never')}) angles: {' / '.join(f['angles'])}" for f in group[:3]))
+    if blocks_on:
+        print(f"BLOCK: {bkind} block {bdates[0]} to {bdates[-1]} · day {pos + 1} of {len(days_p)} · today's role: {ROLE[role][0]}")
+        if plan:
+            print(f"BLOCK PLAN (blocks/{plan['id']}.json): field {plan['field']}" + (f" · angle: {plan['angle']}" if plan.get("angle") else "")
+                  + f" · goal (can-do): {plan.get('goal', '')} · story beat: {plan.get('beat', '')}")
+            counts = core_counts(plan)
+            need = min(CORE_NEED, len(days_p))
+            introduced = set()
+            for d in days_p:
+                if (LESSONS / f"{d}.json").exists():
+                    introduced |= {plain(str(v.get("jp", ""))) for v in load_json(LESSONS / f"{d}.json").get("vocab") or [] if isinstance(v, dict)}
+            print(f"CORE WORDS (lessons of this block using each so far; every one must reach {need} by the block's last day): "
+                  + "、".join(f"{plain(c['jp'])}({c['reading']}) {len(counts[plain(c['jp'])])}" + ("" if c.get("old") or plain(c["jp"]) in introduced else " [not taught yet: list it in vocab the first time]") for c in plan["core"]))
+            left = len([d for d in days_p if d >= today])   # days still to write, today included
+            must = [w for w, v in counts.items() if today not in v and len(v) < need and len(v) + left <= need]
+            if must:
+                print("MUST USE TODAY (otherwise they can't reach the target before the block ends): " + "、".join(must))
+            if pos == len(days_p) - 1:
+                print("LAST DAY of the block: every core word must reach the target with today's lesson, and every new one must be in some lesson's vocab (the check enforces it).")
+        else:
+            print(f"NO PLAN YET for this block -> plan it first with `python3 scripts/lessons.py plan` (see CLAUDE.md, Topic blocks). "
+                  f"Pick a {'PRACTICAL ' if practical_due else 'wide (not practical) '}field, least recently used first: "
+                  + "; ".join(f"{f['id']} ({last_field.get(f['id'], 'never')}) angles: {' / '.join(f['angles'])}" for f in group[:4]))
+        print(f"FIELD: every lesson of this block uses category '{block_field}'" + ("" if plan else " (or the field you plan)"))
+    else:
+        print(f"FIELD: {'PRACTICAL day' if practical_due else 'wide day (not practical)'}. Least recently used: "
+              + "; ".join(f"{f['id']} ({last_field.get(f['id'], 'never')}) angles: {' / '.join(f['angles'])}" for f in group[:3]))
     print("FUNCTION: least recently used: " + ", ".join(f"{f['id']} ({last_fn.get(f['id'], 'never')})" for f in fns[:3]))
     print(f"FORMAT: suggested {fmt} (yesterday: {last_fmt or 'none'}). Another is fine if it suits the field much better, but not {last_fmt or 'the same'} twice in a row.")
     nxt_g = [g for g in grammar if g["id"] not in taught_g]
@@ -899,6 +1082,23 @@ def cmd_status(args):
     print("CAST last appearances: " + ", ".join(f"{c['id']} ({appear.get(c['id'], 'not met yet')})" for c in cast_data.get("cast", [])))
     print(f"GUEST: {'DUE: bring a new one-off guest today' if guest_due else 'not today'} ({since_guest} lessons since the last guest)."
           + (f" Used guest names (never reuse): {', '.join(g[1] for g in guests)}" if guests else ""))
+    chapters = [c for c in cast_data.get("chapters", []) if c.get("from", "") <= today]
+    if chapters:
+        ch = chapters[-1]
+        print(f"CHAPTER {ch.get('id')}: {ch.get('title', '')} (from {ch.get('from')}) · base: {ch.get('base', '')} · {ch.get('premise', '')}"
+              + (f" · in person: {', '.join(ch.get('in_person', []))}" if ch.get("in_person") else "")
+              + (f" · LINE/phone only: {', '.join(ch.get('remote', []))}" if ch.get("remote") else ""))
+    visited = ((cast_data.get("world") or {}).get("journey") or {}).get("visited", [])
+    seen = [v for v in visited if v.get("date", "") <= today]
+    if visited:
+        last_trip = max((v.get("date", "") for v in seen), default="")
+        trip_ok = blocks_on and bkind == "weekend" and (not last_trip or (d0 - dt.date.fromisoformat(last_trip)).days >= TRIP_EVERY_DAYS)
+        print(f"JOURNEY: {len(seen)}/47 prefectures visited ({'、'.join(v['pref'] for v in seen)}); the goal is all 47, in no fixed order."
+              + (" A trip weekend to a new prefecture reachable from the base is allowed in this block (add _visit to addlog)." if trip_ok else ""))
+    planned = [x for x in cast_data.get("planned", []) if x.get("from", "") >= addday(today, -7) and x.get("status") == "approved"]
+    for x in planned:
+        print(f"APPROVED CHANGE from {x['from']} ({x.get('size', '')}, proposal {x.get('proposal', '')}): {x.get('change', '')}"
+              + (" -> foreshadow it in the story now" if x["from"] > today else " -> in effect: follow it"))
     log = [e for e in cast_data.get("log", []) if e.get("date", "") < today]
     print("STORY SO FAR (last 8):")
     for e in log[-8:]:
@@ -914,7 +1114,7 @@ def cmd_status(args):
         print(f"PRE-WRITE MODE: real date {real_today}; you are writing ahead for {today}. No news lessons. "
               "Write the scene as happening on this date (weekday, season, school holidays). "
               + (f"SEASON: {SEASON[today[5:]]}" if today[5:] in SEASON else "Late-December/New-Year season details are welcome when they fit (大掃除, 忘年会, 年賀状, お歳暮, 冬休み)."))
-    regular_pick = f"field '{group[0]['id']}', function '{fns[0]['id']}', format '{fmt}', challenge '{ch_type}', listening '{li_type}'"
+    regular_pick = f"field '{block_field or group[0]['id']}', function '{fns[0]['id']}', format '{fmt}', challenge '{ch_type}', listening '{li_type}'"
     if upcoming and not prewrite:
         if today_entry:
             print(f"DECISION: today's lesson already exists (pre-written; upcoming lessons up to {upcoming[-1]['id']}). Write nothing; just report its topic. Never bump a pre-written lesson.")
@@ -924,13 +1124,15 @@ def cmd_status(args):
     if prewrite and today_entry:
         print(f"DECISION: {today} is already written. Write nothing for this date.")
         return 0
+    if blocks_on and not plan and not mock_due:
+        print("FIRST: plan this block (`python3 scripts/lessons.py plan`), then follow the DECISION below with the field you planned.")
     if mock_due:
         print(f"DECISION: first Saturday of the month: write the MONTHLY MOCK for {today} (format 'mock', category 'mock'; see CLAUDE.md). No regular lesson or news today.")
     elif news_state == "DUE":
         if today_entry:
             print(f"DECISION: write a NEWS lesson for {today}. First run: python3 scripts/lessons.py bump {today}")
         else:
-            print(f"DECISION: write a NEWS lesson for {today} (function '{fns[0]['id']}', format '{fmt}').")
+            print(f"DECISION: write a NEWS lesson for {today} (function '{fns[0]['id']}', format '{fmt}')." + (f" Prefer a story that fits the block's field '{block_field}'; use core words where natural." if blocks_on else ""))
     elif today_entry:
         print("DECISION: today's lesson already exists. Write nothing; just report its topic.")
     elif news_state == "OPTIONAL":
@@ -995,12 +1197,75 @@ def cmd_context(args):
     return 0
 
 
+def addday(day, n):
+    return (dt.date.fromisoformat(day) + dt.timedelta(days=n)).isoformat()
+
+
+def cmd_plan(args):
+    """Save the plan of today's block. stdin: {"field", "angle", "goal", "beat", "core": [{"jp", "reading", "en", "old"?}]}."""
+    today = today_str(args.today)
+    if today < BLOCKS_FROM:
+        print(f"Blocks start on {BLOCKS_FROM}.")
+        return 1
+    plan = json.loads(sys.stdin.read())
+    bid, kind, dates = block_of(today)
+    old = load_plan(bid)
+    plan.update({"id": bid, "kind": kind, "from": old.get("from", today) if old else today})
+    T, _ = load_topics()
+    fields = {f["id"]: f for f in T["fields"]}
+    errs = []
+    if plan.get("field") not in fields:
+        errs.append(f"field '{plan.get('field')}' is not in topics.json")
+    else:
+        plan["practical"] = bool(fields[plan["field"]]["practical"])
+    for k in ("goal", "beat"):
+        if not isinstance(plan.get(k), str) or not plan[k].strip():
+            errs.append(f"missing {k}")
+    core = plan.get("core")
+    n = len(plan_days(plan))
+    if not isinstance(core, list) or not 3 <= len(core) <= 24:
+        errs.append("core: 3 to 24 words (about 4 per day of the block)")
+        core = []
+    taught = {}
+    for e in load_json(INDEX):
+        if e["id"] < plan["from"]:
+            L = load_json(LESSONS / f"{e['id']}.json")
+            for v in L.get("vocab") or []:
+                if isinstance(v, dict):
+                    taught[plain(str(v.get("jp", "")))] = e["id"]
+    for c in core:
+        if not (isinstance(c, dict) and c.get("jp") and c.get("reading") and c.get("en")):
+            errs.append(f"core item needs jp, reading and en: {c}")
+            continue
+        c["jp"] = plain(c["jp"])
+        if c["jp"] in taught and not c.get("old"):
+            errs.append(f"core word {c['jp']} was already taught on {taught[c['jp']]}: mark it \"old\": true (it is reused, not listed in vocab) or pick another")
+    if errs:
+        print("FAIL\n- " + "\n- ".join(errs))
+        return 1
+    BLOCKS.mkdir(exist_ok=True)
+    save_json(BLOCKS / f"{bid}.json", plan)
+    print(f"Planned {kind} block {bid} ({n} day{'s' if n > 1 else ''} from {plan['from']}): {plan['field']}, {len(core)} core words")
+    return 0
+
+
 def cmd_addlog(args):
     """Append today's story-log entry to cast.json without reading the file by hand.
     stdin: the log entry JSON; optional key "_status": {"<id>": {"status": "...", "where": "..."}}."""
     entry = json.loads(sys.stdin.read())
     upd = entry.pop("_status", {}) or {}
+    visits = entry.pop("_visit", []) or []
+    if isinstance(visits, str):
+        visits = [visits]
+    bad = [v for v in visits if v not in PREFECTURES]
+    if bad:
+        print(f"Unknown prefecture (use the full name, e.g. 新潟県, 京都府, 北海道): {', '.join(bad)}")
+        return 1
     data = load_json(CAST)
+    journey = data.setdefault("world", {}).setdefault("journey", {"goal": "all 47 prefectures, in no fixed order", "visited": []})
+    for v in visits:
+        if v not in {x["pref"] for x in journey["visited"]}:
+            journey["visited"].append({"pref": v, "date": entry.get("date")})
     data.setdefault("log", [])
     data["log"] = [x for x in data["log"] if x.get("date") != entry.get("date")] + [entry]
     people = {c["id"]: c for c in data.get("cast", []) + data.get("others", [])}
@@ -1037,9 +1302,10 @@ def main():
     c = sub.add_parser("context")
     c.add_argument("-n", type=int, default=4, help="lessons to digest before the latest (default 4)")
     sub.add_parser("addlog")
+    sub.add_parser("plan")
     args = ap.parse_args()
     return {"status": cmd_status, "check": cmd_check, "bump": cmd_bump,
-            "context": cmd_context, "addlog": cmd_addlog}[args.cmd](args)
+            "context": cmd_context, "addlog": cmd_addlog, "plan": cmd_plan}[args.cmd](args)
 
 
 if __name__ == "__main__":
